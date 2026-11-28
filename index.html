@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Jakub Ruta">
 <title>Prawo planu</title>
 <meta name="description" content="Prawo planu / Law Plan – zmiany w polskim prawie budowlanym i planistycznym na żywo: Dziennik Ustaw, nowelizacje kluczowych aktów i projekty ustaw w Sejmie.">
 <link rel="preconnect" href="https://api.sejm.gov.pl" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geom:ital,wght@0,300..900;1,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
+/* Fonty hostowane razem ze stroną (licencja SIL OFL 1.1, pliki w fonts/) – bez połączeń z Google Fonts */
+@font-face{font-family:'Geom';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/Geom-300-900-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Geom';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/Geom-300-900-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/IBMPlexMono-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/IBMPlexMono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/IBMPlexMono-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/IBMPlexMono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* Paleta: Moss #6A6A53 · Olive #9B9879 · Mahogany #4D342D · Egg Shell #EDE7DB · Linen #DDCCB7
    Jeden jasny motyw (świadomie bez trybu ciemnego).
    Układ: nagłówek = tabliczka rysunkowa na oliwkowym tle z siatką; niżej arkusze; wiersz = data | treść | strona */
@@ -161,6 +166,21 @@ select{font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line
 .seg button[aria-pressed="true"]{background:var(--mahogany);color:#FFFFFF}
 .rows.news .r-meta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}
 .note{color:var(--mut);font-size:12.5px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+/* stopka i dokumenty prawne */
+.foot-legal{margin-top:14px!important;padding-top:12px;border-top:1px solid var(--line);color:var(--ink)}
+.foot-legal a{color:var(--ink);text-underline-offset:2px}
+.foot-legal a:hover{color:var(--acc)}
+.doc-body{padding-top:6px;padding-bottom:22px;font-size:14.5px}
+.doc-body h3{font:600 18px/1.3 var(--f-display);margin:22px 0 6px;letter-spacing:-.01em}
+.doc-body h3:first-child{margin-top:12px}
+.doc-body p,.doc-body li{max-width:78ch}
+.doc-body p{margin:6px 0}
+.doc-body ul{margin:6px 0;padding-left:20px}
+.doc-body li{margin:4px 0}
+.doc-body .doc-box{background:var(--acc-soft);border-radius:8px;padding:12px 14px;margin:10px 0}
+.doc-upd{font-family:var(--f-mono)!important;font-size:12px!important}
+.doc-clear{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0!important}
+.doc-clear .mut{color:var(--mut);font-size:13px}
 /* pytanie dnia */
 .quiz{border-left:4px solid var(--olive);background-color:var(--sheet);background-image:linear-gradient(rgba(155,152,121,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(155,152,121,.07) 1px,transparent 1px);background-size:16px 16px}
 .quiz-in{padding:18px 20px 14px}
@@ -434,11 +454,25 @@ a.stat:hover b{color:var(--mahogany)}
     </div></div>
     <div class="sheet-b"><div class="links" id="links"></div></div>
   </section>
+
+  <section class="sheet doc" id="s-prywatnosc" data-tab="prywatnosc" data-nobanner hidden>
+    <div class="sheet-h"><div><h2 data-i18n="privTitle"></h2><p class="doc-upd"></p></div></div>
+    <div class="sheet-b doc-body" id="doc-prywatnosc"></div>
+  </section>
+  <section class="sheet doc" id="s-nota-prawna" data-tab="nota-prawna" data-nobanner hidden>
+    <div class="sheet-h"><div><h2 data-i18n="legalTitle"></h2><p class="doc-upd"></p></div></div>
+    <div class="sheet-b doc-body" id="doc-nota-prawna"></div>
+  </section>
+  <section class="sheet doc" id="s-licencje" data-tab="licencje" data-nobanner hidden>
+    <div class="sheet-h"><div><h2 data-i18n="licTitle"></h2><p class="doc-upd"></p></div></div>
+    <div class="sheet-b doc-body" id="doc-licencje"></div>
+  </section>
 </main>
 
 <footer class="wrap">
   <p data-i18n="footer1"></p>
   <p data-i18n="footer2"></p>
+  <p class="foot-legal" id="foot-legal"></p>
 </footer>
 
 <script>
@@ -971,6 +1005,173 @@ const PHOTOS = {
     alt: { pl: 'Czytelnia biblioteki z regałami pełnymi książek', en: 'Library reading room with full bookshelves' } }
 };
 
+/* ============ AUTOR I DOKUMENTY PRAWNE ============ */
+const SITE = {
+  author: 'Jakub Ruta', authorGen: 'Jakuba Ruty', year: 2026,
+  repo: 'https://github.com/PrawoPlanu/PrawoPlanu.github.io',
+  updated: { pl: '28 listopada 2026', en: '28 November 2026' }
+};
+const xa = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+function lsKeys() {
+  const out = [];
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('prawo-planu:')) out.push(k); } } catch (e) { /* brak dostępu */ }
+  return out;
+}
+const DOCS = {
+  pl: {
+    prywatnosc: () => `
+<div class="doc-box"><b>W skrócie:</b> autor strony nie zbiera Twoich danych osobowych. Nie ma tu cookies, kont, formularzy, reklam ani statystyk odwiedzin. Kilka ustawień zostaje tylko w Twojej przeglądarce i możesz je usunąć jednym przyciskiem.</div>
+<h3>1. Kto prowadzi stronę</h3>
+<p>Serwis „Prawo planu” (prawoplanu.github.io) stworzył i prowadzi ${esc(SITE.author)} jako niekomercyjny projekt prywatny. Kontakt w sprawach strony: zgłoszenie (Issue) w ${xa(SITE.repo + '/issues', 'repozytorium strony na GitHubie')}. Wymaga to konta w serwisie GitHub.</p>
+<h3>2. Jakie dane zbiera autor</h3>
+<p>Żadnych. Na stronie nie ma formularzy, kont użytkowników, newslettera, komentarzy, reklam, narzędzi analitycznych (np. Google Analytics), pikseli śledzących ani wtyczek serwisów społecznościowych. Autor nie widzi, kto odwiedza stronę, i nie ma dostępu do statystyk odwiedzin.</p>
+<h3>3. Cookies i pamięć przeglądarki</h3>
+<p>Strona nie używa plików cookies. Kilka informacji zapisuje w pamięci Twojej przeglądarki (localStorage). Zostają one wyłącznie na Twoim urządzeniu i nie są nigdzie wysyłane:</p>
+<ul>
+  <li>wybrany język (PL/EN) i okres wyświetlanych zmian,</li>
+  <li>data poprzedniej wizyty i lista już widzianych pozycji, żeby oznaczyć to, co jest „NOWE”,</li>
+  <li>odpowiedzi w „Pytaniu dnia”, seria i wynik.</li>
+</ul>
+<p>Te dane są potrzebne wyłącznie do działania funkcji, z których korzystasz, dlatego strona nie prosi o zgodę na ich zapis. Możesz je w każdej chwili usunąć tutaj albo w ustawieniach przeglądarki.</p>
+<p class="doc-clear"><button class="btn-ghost" type="button" data-clear>Usuń dane strony z tej przeglądarki</button> <span class="mut" data-clear-info>${esc(fill(T.clearCount, lsKeys().length))}</span></p>
+<h3>4. Hosting – GitHub Pages</h3>
+<p>Strona działa w serwisie GitHub Pages, który prowadzi GitHub, Inc. (USA, spółka grupy Microsoft). Jak każdy serwer WWW, GitHub przy wyświetlaniu strony przetwarza adres IP odwiedzającego i podstawowe dane techniczne (np. typ przeglądarki). Według GitHuba adresy IP odwiedzających strony Pages są zapisywane w celach bezpieczeństwa. Robi to GitHub na własnych zasadach, a autor strony nie ma do tych danych dostępu. Szczegóły: ${xa('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub General Privacy Statement')}.</p>
+<h3>5. Połączenia z innymi serwerami</h3>
+<p>Żeby pokazać aktualne dane, Twoja przeglądarka łączy się bezpośrednio z dwoma serwisami. Każdy z nich, jak każdy serwer w internecie, otrzymuje Twój adres IP i dane techniczne przeglądarki:</p>
+<ul>
+  <li><b>api.sejm.gov.pl</b> – otwarte API Sejmu RP (Kancelaria Sejmu): akty z Dziennika Ustaw i projekty ustaw,</li>
+  <li><b>thumb.wikimedia.org</b> – zdjęcia z Wikimedia Commons (Wikimedia Foundation), ${xa('https://foundation.wikimedia.org/wiki/Policy:Privacy_policy', 'polityka prywatności Wikimedia')}.</li>
+</ul>
+<p>Szybkie newsy i lista norm ISO są przygotowywane automatycznie po stronie serwera (GitHub Actions) i wczytywane z tej samej strony, więc Twoja przeglądarka nie łączy się z serwisami informacyjnymi. Czcionki są przechowywane razem ze stroną, bez Google Fonts. Plik kalendarza (.ics) dla wydarzeń powstaje w Twojej przeglądarce.</p>
+<h3>6. Linki zewnętrzne</h3>
+<p>Strona zawiera linki do innych serwisów, m.in. Dziennika Ustaw, ISAP, Sejmu, PKN, redakcji branżowych i organizatorów wydarzeń. Po przejściu do nich obowiązują ich własne zasady prywatności.</p>
+<h3>7. Twoje prawa</h3>
+<p>Autor nie przetwarza Twoich danych osobowych, więc nie ma czego udostępniać, poprawiać ani usuwać. Dane zapisane w przeglądarce usuwasz sam (przycisk wyżej). W sprawie danych przetwarzanych przez GitHub, Kancelarię Sejmu lub Wikimedia Foundation zwróć się bezpośrednio do nich. Przysługuje Ci też prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (${xa('https://uodo.gov.pl', 'uodo.gov.pl')}).</p>
+<h3>8. Zmiany polityki</h3>
+<p>Jeśli sposób działania strony się zmieni (np. pojawi się formularz kontaktowy lub statystyki), ta polityka zostanie zaktualizowana przed wprowadzeniem zmiany. Data ostatniej aktualizacji jest podana na górze.</p>`,
+    'nota-prawna': () => `
+<h3>Autorstwo</h3>
+<p>„Prawo planu” to autorski projekt ${esc(SITE.authorGen)}. Pomysł, koncepcja serwisu, projekt graficzny i wykonanie są dziełem autora. Strona jest niezależna i niekomercyjna.</p>
+<h3>Charakter informacyjny</h3>
+<p>Treści na stronie mają wyłącznie charakter informacyjny i edukacyjny. Nie są poradą ani opinią prawną i nie zastępują konsultacji z prawnikiem, rzeczoznawcą czy właściwym organem. Wiążący jest wyłącznie tekst aktu ogłoszony w dzienniku urzędowym (${xa('https://dziennikustaw.gov.pl', 'Dziennik Ustaw')}, Monitor Polski, Dziennik Urzędowy UE). Przed zastosowaniem przepisu sprawdź jego aktualne brzmienie.</p>
+<h3>Dane pobierane automatycznie</h3>
+<p>Akty prawne, projekty ustaw, newsy i lista norm ISO są pobierane z zewnętrznych źródeł (API Sejmu RP, kanały RSS wydawców, ISO Open Data) i opracowywane automatycznie, np. przez przypisanie kategorii, priorytetu czy „gorącego tematu”. Mogą się w nich zdarzyć opóźnienia, błędy lub luki, a źródło może być chwilowo niedostępne. Kategorie i oznaczenia mają charakter pomocniczy.</p>
+<h3>Wydarzenia</h3>
+<p>Terminy i miejsca wydarzeń pochodzą z publicznych zapowiedzi organizatorów i mogą się zmienić. Pozycje oznaczone jako „termin do potwierdzenia” nie mają jeszcze oficjalnie ogłoszonej daty. Przed rejestracją lub podróżą sprawdź informacje na stronie organizatora.</p>
+<h3>Normy</h3>
+<p>Strona podaje tylko numery, tytuły i podstawowe informacje o normach. Treść Polskich Norm jest chroniona i dostępna w Polskim Komitecie Normalizacyjnym. Status normy (aktualna lub wycofana) potwierdź w katalogu PKN. Stosowanie Polskich Norm jest dobrowolne, chyba że przepis wskazuje je jako obowiązkowe (ustawa o normalizacji).</p>
+<h3>Pytanie dnia</h3>
+<p>Pytania mają charakter edukacyjny i odzwierciedlają stan prawny z dnia ich przygotowania. Po nowelizacjach odpowiedź może się zdezaktualizować. Wynik quizu nie jest żadnym sprawdzianem kwalifikacji.</p>
+<h3>Brak powiązań</h3>
+<p>Strona nie jest powiązana z Kancelarią Sejmu, Rządowym Centrum Legislacji, GUNB, PKN, ISO, Izbą Architektów RP, wydawcami ani organizatorami wydarzeń i nie jest przez nie wspierana. Nazwy i znaki towarowe należą do ich właścicieli i służą tu wyłącznie do wskazania źródła.</p>
+<h3>Odpowiedzialność</h3>
+<p>Autor dba o to, żeby informacje były aktualne i poprawne. W granicach dopuszczalnych przez prawo nie odpowiada jednak za decyzje podjęte na ich podstawie ani za treść i dostępność serwisów zewnętrznych, do których prowadzą linki.</p>`,
+    licencje: () => `
+<h3>Prawa autorskie</h3>
+<p><b>© ${SITE.year} ${esc(SITE.author)}. Wszelkie prawa zastrzeżone.</b></p>
+<p>Pomysł i koncepcja serwisu „Prawo planu”: ${esc(SITE.author)}. Projekt graficzny, układ, kod źródłowy, teksty i opisy, wybór i układ treści (np. listy obserwowanych aktów, kluczowych norm i wydarzeń) oraz pytania „Pytania dnia” są utworami chronionymi prawem autorskim. Kopiowanie, rozpowszechnianie lub tworzenie na ich podstawie innych serwisów wymaga zgody autora, z wyjątkiem dozwolonego użytku, np. cytatu z podaniem źródła.</p>
+<p>Kod strony jest publicznie widoczny w ${xa(SITE.repo, 'repozytorium na GitHubie')}, ale nie jest udostępniony na licencji open source. Regulamin GitHuba pozwala go przeglądać i kopiować (fork) w ramach serwisu GitHub, ale nie daje prawa do publikowania własnej wersji strony.</p>
+<h3>Materiały osób trzecich</h3>
+<ul>
+  <li><b>Akty prawne i dokumenty urzędowe</b> (ustawy, rozporządzenia, projekty aktów, druki sejmowe) nie są przedmiotem prawa autorskiego (art. 4 ustawy o prawie autorskim i prawach pokrewnych). Dane pochodzą z ${xa('https://api.sejm.gov.pl', 'API Sejmu RP')}.</li>
+  <li><b>Szybkie newsy</b>: tytuły i krótkie zajawki należą do ich wydawców. Strona pokazuje tylko to, co wydawca udostępnia w kanale RSS, z nazwą źródła i linkiem do oryginału.</li>
+  <li><b>Normy ISO</b>: metadane z ${xa('https://www.iso.org/open-data.html', 'ISO Open Data')} (© ISO). <b>Polskie Normy</b>: na stronie są tylko numery i tytuły, a treść norm należy do PKN.</li>
+  <li><b>Czcionki</b>: Geom (© 2022 The Geom Project Authors) i IBM Plex Mono (© 2017 IBM Corp.) na licencji ${xa('https://openfontlicense.org', 'SIL Open Font License 1.1')}. Teksty licencji są w folderze <span class="mono">fonts/</span>.</li>
+</ul>
+<h3>Zdjęcia</h3>
+<p>Wszystkie zdjęcia pochodzą z Wikimedia Commons i są używane zgodnie z ich licencjami:</p>
+<ul>${docPhotos()}</ul>`
+  },
+  en: {
+    prywatnosc: () => `
+<div class="doc-box"><b>In short:</b> the author of this site does not collect your personal data. There are no cookies, accounts, forms, ads or visitor statistics. A few settings stay in your browser only, and you can delete them with one button.</div>
+<h3>1. Who runs this site</h3>
+<p>“Law Plan” (Prawo planu, prawoplanu.github.io) was created and is run by ${esc(SITE.author)} as a private, non-commercial project. To get in touch, open an issue in the ${xa(SITE.repo + '/issues', 'site’s GitHub repository')} (a GitHub account is required).</p>
+<h3>2. What data the author collects</h3>
+<p>None. There are no forms, user accounts, newsletters, comments, ads, analytics tools (such as Google Analytics), tracking pixels or social media plugins. The author cannot see who visits the site and has no access to visitor statistics.</p>
+<h3>3. Cookies and browser storage</h3>
+<p>This site does not use cookies. It saves a few items in your browser’s storage (localStorage). They stay on your device only and are never sent anywhere:</p>
+<ul>
+  <li>your language (PL/EN) and the time window for changes,</li>
+  <li>the date of your previous visit and the items you have already seen, used to mark what is “NEW”,</li>
+  <li>your “Question of the day” answers, streak and score.</li>
+</ul>
+<p>This data is needed only for the features you use, so the site does not ask for consent to store it. You can delete it at any time here or in your browser settings.</p>
+<p class="doc-clear"><button class="btn-ghost" type="button" data-clear>Delete this site’s data from this browser</button> <span class="mut" data-clear-info>${esc(fill(T.clearCount, lsKeys().length))}</span></p>
+<h3>4. Hosting – GitHub Pages</h3>
+<p>The site is hosted on GitHub Pages, run by GitHub, Inc. (USA, part of Microsoft). Like any web server, GitHub processes visitors’ IP addresses and basic technical data (such as browser type) when serving the page. According to GitHub, IP addresses of visitors to Pages sites are logged for security purposes. GitHub does this under its own terms, and the author has no access to this data. Details: ${xa('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub General Privacy Statement')}.</p>
+<h3>5. Connections to other servers</h3>
+<p>To show up-to-date data, your browser connects directly to two services. Like any server on the internet, each of them receives your IP address and browser details:</p>
+<ul>
+  <li><b>api.sejm.gov.pl</b> – the open API of the Polish Sejm (Chancellery of the Sejm): acts from the Journal of Laws and bills,</li>
+  <li><b>thumb.wikimedia.org</b> – photos from Wikimedia Commons (Wikimedia Foundation), ${xa('https://foundation.wikimedia.org/wiki/Policy:Privacy_policy', 'Wikimedia privacy policy')}.</li>
+</ul>
+<p>Quick news and the ISO standards list are prepared automatically on the server (GitHub Actions) and loaded from this site, so your browser does not connect to news services. Fonts are stored with the site, without Google Fonts. Calendar files (.ics) for events are created in your browser.</p>
+<h3>6. External links</h3>
+<p>The site links to other services, such as the Journal of Laws, ISAP, the Sejm, PKN, trade media and event organisers. Once you follow a link, their own privacy policies apply.</p>
+<h3>7. Your rights</h3>
+<p>The author does not process your personal data, so there is nothing to share, correct or delete. You delete the data saved in your browser yourself (button above). For data processed by GitHub, the Chancellery of the Sejm or the Wikimedia Foundation, contact them directly. You also have the right to lodge a complaint with the Polish data protection authority (${xa('https://uodo.gov.pl/en', 'UODO')}).</p>
+<h3>8. Changes to this policy</h3>
+<p>If the way the site works changes (for example a contact form or statistics are added), this policy will be updated before the change. The date of the last update is shown at the top.</p>`,
+    'nota-prawna': () => `
+<h3>Authorship</h3>
+<p>“Law Plan” (Prawo planu) is an original project by ${esc(SITE.author)}. The idea, the concept of the service, the design and the build are the author’s own work. The site is independent and non-commercial.</p>
+<h3>For information only</h3>
+<p>Content on this site is for information and education only. It is not legal advice or a legal opinion and does not replace consulting a lawyer, an expert or the competent authority. Only the text published in the official journal (${xa('https://dziennikustaw.gov.pl', 'Journal of Laws')}, Monitor Polski, Official Journal of the EU) is binding. Check the current wording of a provision before relying on it.</p>
+<h3>Automatically collected data</h3>
+<p>Legal acts, bills, news and the ISO standards list come from external sources (the Polish Sejm API, publishers’ RSS feeds, ISO Open Data) and are processed automatically, for example by assigning a category, priority or “hot topic”. They may contain delays, errors or gaps, and a source may be temporarily unavailable. Categories and labels are for guidance only.</p>
+<h3>Events</h3>
+<p>Event dates and venues come from organisers’ public announcements and may change. Items marked “date to be confirmed” do not have an officially announced date yet. Check the organiser’s website before registering or travelling.</p>
+<h3>Standards</h3>
+<p>The site shows only numbers, titles and basic information about standards. The content of Polish Standards is protected and available from the Polish Committee for Standardization (PKN). Confirm a standard’s status (current or withdrawn) in the PKN catalogue. Applying Polish Standards is voluntary unless a regulation makes it mandatory (Standardization Act).</p>
+<h3>Question of the day</h3>
+<p>Questions are educational and reflect the law as it stood when they were written. After amendments an answer may become outdated. The quiz score is not a test of any qualification.</p>
+<h3>No affiliation</h3>
+<p>This site is not affiliated with or endorsed by the Chancellery of the Sejm, the Government Legislation Centre, GUNB, PKN, ISO, the Polish Chamber of Architects, publishers or event organisers. Names and trademarks belong to their owners and are used only to identify the source.</p>
+<h3>Liability</h3>
+<p>The author takes care to keep the information current and correct. To the extent permitted by law, however, the author is not liable for decisions made on its basis or for the content and availability of linked external services.</p>`,
+    licencje: () => `
+<h3>Copyright</h3>
+<p><b>© ${SITE.year} ${esc(SITE.author)}. All rights reserved.</b></p>
+<p>Idea and concept of “Law Plan” (Prawo planu): ${esc(SITE.author)}. The design, layout, source code, texts and descriptions, the selection and arrangement of content (such as the lists of watched acts, key standards and events) and the “Question of the day” questions are works protected by copyright. Copying, distributing or building other services on them requires the author’s permission, except for permitted use such as quotation with credit.</p>
+<p>The site’s code is publicly visible in the ${xa(SITE.repo, 'GitHub repository')}, but it is not released under an open-source licence. GitHub’s Terms of Service allow viewing and forking it within GitHub, but do not grant the right to publish your own version of the site.</p>
+<h3>Third-party material</h3>
+<ul>
+  <li><b>Legal acts and official documents</b> (acts, regulations, draft acts, Sejm prints) are not protected by copyright under Polish law (Art. 4 of the Copyright Act). The data comes from the ${xa('https://api.sejm.gov.pl', 'Polish Sejm API')}.</li>
+  <li><b>Quick news</b>: headlines and short teasers belong to their publishers. The site shows only what the publisher provides in its RSS feed, with the source name and a link to the original.</li>
+  <li><b>ISO standards</b>: metadata from ${xa('https://www.iso.org/open-data.html', 'ISO Open Data')} (© ISO). <b>Polish Standards</b>: only numbers and titles are shown, the content belongs to PKN.</li>
+  <li><b>Fonts</b>: Geom (© 2022 The Geom Project Authors) and IBM Plex Mono (© 2017 IBM Corp.) under the ${xa('https://openfontlicense.org', 'SIL Open Font License 1.1')}. The licence texts are in the <span class="mono">fonts/</span> folder.</li>
+</ul>
+<h3>Photos</h3>
+<p>All photos come from Wikimedia Commons and are used under their licences:</p>
+<ul>${docPhotos()}</ul>`
+  }
+};
+function docPhotos() {
+  return Object.values(PHOTOS).map(p => {
+    const lic = lang === 'en' && p.licEn ? p.licEn : p.lic;
+    const licHtml = p.licUrl ? `<a href="${esc(p.licUrl)}" target="_blank" rel="noopener license">${esc(lic)}</a>` : esc(lic);
+    return `<li>${xa(p.page, p.alt[lang] || p.alt.pl)} – ${esc(p.author)}, ${licHtml}</li>`;
+  }).join('');
+}
+function renderDocs() {
+  ['prywatnosc', 'nota-prawna', 'licencje'].forEach(id => {
+    const box = document.getElementById('doc-' + id);
+    if (box) box.innerHTML = (DOCS[lang] || DOCS.pl)[id]();
+    const upd = document.querySelector(`#s-${id} .doc-upd`);
+    if (upd) upd.textContent = `${T.docUpd} ${SITE.updated[lang] || SITE.updated.pl}`;
+  });
+  $('#foot-legal').innerHTML = `<b>© ${SITE.year} ${esc(SITE.author)}.</b> ${esc(T.footAuthor)}<br>` +
+    [['prywatnosc', T.privTitle], ['nota-prawna', T.legalTitle], ['licencje', T.licTitle]].map(([h, t]) => `<a href="#${h}">${esc(t)}</a>`).join(' · ') +
+    ` · ${xa(SITE.repo, 'GitHub')}`;
+}
+function clearSiteData(btn) {
+  const keys = lsKeys();
+  keys.forEach(k => { try { localStorage.removeItem(k); } catch (e) { /* ignoruj */ } });
+  const info = btn.parentElement.querySelector('[data-clear-info]');
+  if (info) info.textContent = fill(T.clearDone, keys.length);
+}
+
 /* ============ TEKSTY PL / EN ============ */
 const I18N = {
   pl: {
@@ -1050,6 +1251,9 @@ const I18N = {
     linksTitle: 'Źródła do ręcznego przeglądu', linksSub: 'Te serwisy nie udostępniają danych automatom. Warto zajrzeć raz w tygodniu.',
     footer1: 'Dane pobierane w Twojej przeglądarce z otwartego API Sejmu RP (ELI, procesy legislacyjne) przy każdym otwarciu strony. „Nowe od poprzedniej wizyty” zapamiętuje tylko ta przeglądarka.',
     footer2: 'Strona ma charakter informacyjny i nie jest poradą prawną. Przed zastosowaniem przepisu sprawdź tekst aktu w ISAP.',
+    footAuthor: `Pomysł, koncepcja, projekt i wykonanie: ${SITE.author}. Wszelkie prawa zastrzeżone.`,
+    privTitle: 'Polityka prywatności', legalTitle: 'Nota prawna', licTitle: 'Prawa autorskie i licencje',
+    docUpd: 'Ostatnia aktualizacja:', clearCount: 'Zapisane wpisy: {n}', clearDone: 'Usunięto wpisy: {n}. Strona zapisze ustawienia od nowa, gdy znów z niej skorzystasz.',
     errTitle: 'Część danych nie została pobrana.', errHint: 'Wyniki mogą być niepełne – spróbuj „Odśwież” za chwilę.',
     errSearch: 'Wyszukiwanie w Dzienniku Ustaw', errWatch: 'Obserwowany akt', errTerm: 'Lista kadencji Sejmu', errSejm: 'Sejm – projekty',
     prio: { wysoki: 'ważne', sredni: 'do wglądu', niski: 'poboczne' }, isNew: 'NOWE',
@@ -1139,6 +1343,9 @@ const I18N = {
     linksTitle: 'Sources to check by hand', linksSub: 'These services do not offer data to automated tools. Worth a look once a week.',
     footer1: 'Data is fetched in your browser from the open API of the Polish Sejm (ELI, legislative processes) each time you open the page. “New since your previous visit” is remembered by this browser only. Legal act titles are in Polish.',
     footer2: 'For information only, not legal advice. Check the act’s text in ISAP before relying on it.',
+    footAuthor: `Idea, concept, design and development: ${SITE.author}. All rights reserved.`,
+    privTitle: 'Privacy policy', legalTitle: 'Legal notice', licTitle: 'Copyright & licences',
+    docUpd: 'Last updated:', clearCount: 'Saved entries: {n}', clearDone: 'Deleted entries: {n}. The site will save settings again when you use it.',
     errTitle: 'Some data could not be fetched.', errHint: 'Results may be incomplete – try “Refresh” in a moment.',
     errSearch: 'Journal of Laws search', errWatch: 'Watched act', errTerm: 'Sejm terms list', errSejm: 'Sejm bills',
     prio: { wysoki: 'important', sredni: 'for review', niski: 'minor' }, isNew: 'NEW',
@@ -1164,7 +1371,7 @@ const API = 'https://api.sejm.gov.pl';
 const LS_STATE = 'prawo-planu:stan:v1';
 const LS_WIN = 'prawo-planu:okres';
 const LS_LANG = 'prawo-planu:jezyk';
-const TABS = ['nowosci', 'newsy', 'wydarzenia', 'kalendarz', 'obserwowane', 'sejm', 'dziennik', 'normy', 'zrodla'];
+const TABS = ['nowosci', 'newsy', 'wydarzenia', 'kalendarz', 'obserwowane', 'sejm', 'dziennik', 'normy', 'zrodla', 'prywatnosc', 'nota-prawna', 'licencje'];
 const STAT_TABS = ['nowosci', 'nowosci', 'kalendarz', 'sejm', 'obserwowane'];
 const REF_TYPES = {
   'Akty zmieniające': 'amend',
@@ -1286,6 +1493,7 @@ function applyStatic() {
     $('#stats').innerHTML = T.stats.map((l, i) => `<a class="stat" href="#${STAT_TABS[i]}"><b>–</b><span>${esc(fill(l, currentWindow()))}</span></a>`).join('');
     $('#lastvisit').textContent = '—';
   }
+  renderDocs();
   renderBanners();
 }
 function setLang(l) {
@@ -2205,6 +2413,8 @@ function currentTab() {
 function showTab(fromClick) {
   const tab = currentTab();
   document.querySelectorAll('[data-tab]').forEach(s => { s.hidden = s.dataset.tab !== tab; });
+  const lsInfo = tab === 'prywatnosc' && T && document.querySelector('#s-prywatnosc [data-clear-info]');
+  if (lsInfo) lsInfo.textContent = fill(T.clearCount, lsKeys().length);   // aktualna liczba wpisów w pamięci przeglądarki
   document.querySelectorAll('nav.tabs a').forEach(a => {
     const on = a.getAttribute('href') === '#' + tab;
     if (on) {
@@ -2229,6 +2439,7 @@ lang = pickLang(); T = I18N[lang];
 applyStatic();
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 $('#win').addEventListener('change', () => { try { localStorage.setItem(LS_WIN, $('#win').value); } catch (e) { /* ignoruj */ } render(); });
+$('#s-prywatnosc').addEventListener('click', e => { const b = e.target.closest('[data-clear]'); if (b) clearSiteData(b); });
 $('#q').addEventListener('input', filterDu);
 $('#low').addEventListener('change', filterDu);
 $('#du-cats').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; duCat = b.dataset.cat || ''; filterDu(); });

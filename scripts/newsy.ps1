@@ -169,6 +169,14 @@ if ($dir -and -not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path
 [IO.File]::WriteAllText($Out, $json, (New-Object System.Text.UTF8Encoding $false))
 Write-Host ("Zapisano {0} wpisów do {1}" -f $items.Count, $Out)
 
+# Foldery statyczne strony (np. fonts) – workflow kopiuje tylko pliki z katalogu głównego repozytorium
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$siteDir = Split-Path -Parent $Out
+foreach ($dir in @('fonts')) {
+    $src = Join-Path $repoRoot $dir
+    if ((Test-Path $src) -and $siteDir -and ($siteDir -ne $repoRoot)) { Copy-Item $src $siteDir -Recurse -Force; Write-Host "Skopiowano folder $dir" }
+}
+
 # Normy ISO (normy.json obok news.json) – osobny skrypt, błąd nie zatrzymuje publikacji newsów
 $normyScript = Join-Path $PSScriptRoot 'normy.ps1'
 if (Test-Path $normyScript) {
