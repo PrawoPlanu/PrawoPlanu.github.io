@@ -112,7 +112,7 @@ nav.tabs a:hover{background:rgba(255,255,255,.14)}
 nav.tabs a[aria-current="page"]{background:var(--nav-act-bg);color:var(--nav-act-ink);font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.22)}
 nav.tabs a[aria-current="page"] .ic{opacity:1;color:var(--mahogany)}
 nav.tabs a[aria-current="page"] span{background:var(--mahogany);color:#FFFFFF}
-@media (min-width:1100px) and (max-width:1439px){.tabs-in{gap:2px}nav.tabs a{padding:8px 10px;gap:6px;font-size:13.5px}nav.tabs a .ic{display:none}}
+@media (min-width:1100px) and (max-width:1439px){.tabs-in{gap:2px}nav.tabs a{padding:8px 12px;gap:7px;font-size:14px}}
 /* gdy zakładki się nie mieszczą: zanikanie przy krawędzi = „przewiń, jest więcej” */
 nav.tabs.fade-r .tabs-in{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
 nav.tabs.fade-l .tabs-in{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
@@ -155,9 +155,81 @@ select{font:inherit;font-size:13.5px;font-weight:600;padding:6px 10px;border:1.5
 /* kolumna „Na skróty” */
 .rail{min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;align-content:start;padding-bottom:28px}
 @media (min-width:1100px){.rail{display:flex;flex-direction:column;padding-top:20px}}
-@media (max-width:1099px){body:not([data-view="nowosci"]) .rail{display:none}}
+@media (max-width:1099px){body:not([data-view="prawo"]) .rail{display:none}}
 /* bez powtórek: karta znika, gdy ta sama treść jest już w otwartej zakładce */
-body[data-view="kalendarz"] .c-cal,body[data-view="newsy"] .c-hot,body[data-view="newsy"] .c-latest,body[data-view="wydarzenia"] .c-events{display:none}
+body[data-view="prawo"] .rail .c-cal,body[data-view="prawo/kalendarz"] .rail .c-cal,body[data-view="newsy"] .c-hot,body[data-view="newsy"] .c-latest,body[data-view="wydarzenia"] .c-events{display:none}
+
+/* ===== DZIAŁ GŁÓWNY: PRAWO ===== */
+.law-hub{background:var(--sheet);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;margin:0 0 18px}
+.law-hero{position:relative;margin:0;min-height:clamp(230px,22vw,300px);display:flex;flex-direction:column;justify-content:flex-end;background:var(--mahogany);color:#FFFFFF}
+.law-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.law-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,29,25,.9) 0%,rgba(43,29,25,.7) 42%,rgba(43,29,25,.15) 100%),linear-gradient(0deg,rgba(43,29,25,.55),rgba(43,29,25,0) 60%)}
+.law-hero-in{position:relative;z-index:1;padding:26px 28px 24px;max-width:760px}
+.law-hero .lbl{color:rgba(255,255,255,.85);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.law-hero .lbl::before{content:"";width:22px;height:2px;background:var(--linen)}
+.law-hero h2{font:700 clamp(28px,3.4vw,44px)/1.06 var(--f-display);margin:8px 0 10px;letter-spacing:-.02em;color:#FFFFFF;text-wrap:balance}
+.law-hero p{margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.93);max-width:62ch}
+.law-hero .law-asof{margin-top:12px;font:500 12px var(--f-mono);color:rgba(255,255,255,.8)}
+.law-hero figcaption{position:absolute;right:12px;bottom:8px;z-index:1;font-size:11px;color:rgba(255,255,255,.75);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.law-hero figcaption a{color:inherit}
+/* działy sekcji (podzakładki): kafelki z ikoną, wybrany = Mahogany */
+.law-tabs{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.law-tabs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:84px;padding:14px 8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#FFFFFF;color:var(--ink);font:600 13.5px/1.2 var(--f-body);text-align:center;text-decoration:none;transition:background-color .2s,border-color .2s,box-shadow .2s,transform .18s cubic-bezier(.2,.7,.2,1)}
+.law-tabs a .ic{width:24px;height:24px;color:var(--moss)}
+.law-tabs a b{font-weight:inherit}
+.law-tabs a span{position:absolute;top:6px;right:6px;font:600 10.5px/1 var(--f-mono);background:var(--linen);color:var(--mahogany);padding:3px 6px;border-radius:999px}
+.law-tabs a span:empty{display:none}
+.law-tabs a:hover{border-color:var(--mahogany);transform:translateY(-2px);box-shadow:0 6px 14px rgba(77,52,45,.14)}
+.law-tabs a[aria-current="page"]{background:var(--mahogany);border-color:var(--mahogany);color:#FFFFFF;box-shadow:0 4px 12px rgba(77,52,45,.3)}
+.law-tabs a[aria-current="page"] .ic{color:#FFFFFF}
+.law-tabs a[aria-current="page"] span{background:rgba(255,255,255,.22);color:#FFFFFF}
+@container (max-width:700px){.law-tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(104px,1fr);overflow-x:auto;scrollbar-width:none;padding:12px 14px}.law-tabs::-webkit-scrollbar{display:none}}
+.law-tabs.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+/* filtr działu tematycznego – wspólny dla wszystkich działów sekcji Prawo */
+.law-cats{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 14px;background:var(--sheet-h)}
+.law-cats .lbl{margin-right:4px;color:var(--mahogany);font-weight:600}
+.law-cats .chip[data-cat]:not([data-cat=""])::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c,var(--moss))}
+.law-cats .chip[aria-pressed="true"]{background:var(--c,var(--mahogany));border-color:var(--c,var(--mahogany))}
+.law-cats .chip[aria-pressed="true"]::before{box-shadow:0 0 0 2px #FFFFFF}
+.law-cats:empty,body[data-view="prawo"] .law-cats{display:none}
+@container (max-width:700px){.law-cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 14px 12px}.law-cats::-webkit-scrollbar{display:none}.law-cats .chip,.law-cats .lbl{flex:none}}
+.cat-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+/* menu boczne: podział sekcji Prawo pod główną pozycją (tylko w pionowym panelu) */
+.nav-sub{display:none}
+@media (min-width:1440px){
+  nav.tabs a.nav-law{font-size:15.5px;padding:12px}
+  .nav-sub{display:flex;flex-direction:column;gap:1px;margin:2px 0 8px 21px;padding-left:10px;border-left:1.5px solid rgba(255,255,255,.28)}
+  nav.tabs .nav-sub a{padding:6px 10px;font-size:13.5px;font-weight:500;color:var(--nav-mut);border-radius:6px}
+  nav.tabs .nav-sub a span{font-size:10.5px;padding:2px 6px}
+  nav.tabs .nav-sub a:hover{color:#FFFFFF}
+  nav.tabs .nav-sub a[aria-current="page"]{background:rgba(255,255,255,.16);color:#FFFFFF;font-weight:700;box-shadow:none}
+  nav.tabs .nav-sub a[aria-current="page"] span{background:var(--mahogany)}
+}
+/* przegląd: najważniejsze teraz (3 karty) */
+.law-now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin:0 0 18px}
+.card.c-new{--cc:#9A3524}.card.c-sejm{--cc:#3D5675}
+@container (max-width:860px){.law-now{grid-template-columns:minmax(0,1fr)}}
+/* przegląd: działy prawa */
+.dz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;padding:16px 0 8px}
+.dz{display:flex;flex-direction:column;gap:6px;min-width:0;background:#FFFFFF;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px;color:var(--ink);text-decoration:none;transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s,border-color .2s}
+.dz:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--c)}
+.dz h3{display:flex;align-items:center;gap:7px;font:700 15px/1.25 var(--f-display);margin:0;color:var(--c)}
+.dz h3::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.dz-num{display:flex;align-items:baseline;gap:6px;font-size:12px;color:var(--mut)}
+.dz-num b{font:700 28px/1 var(--f-display);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.dz-meta{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12px;color:var(--mut)}
+.dz-meta b{font:600 12px var(--f-mono);color:var(--ink)}
+.dz-last{margin-top:auto;padding-top:7px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dz-last small{font:500 11.5px var(--f-mono);color:var(--mut)}
+.dz.is-empty{opacity:.6}
+/* przegląd: kluczowe akty */
+.ka-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:16px 0 8px}
+.ka{display:flex;flex-direction:column;gap:5px;min-width:0;background:#FFFFFF;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:10px 12px;color:var(--ink);text-decoration:none;transition:box-shadow .2s,border-color .2s,transform .2s}
+.ka:hover{box-shadow:var(--shadow);border-color:var(--c);transform:translateY(-2px)}
+.ka b{font-weight:700;font-size:14px;line-height:1.3}
+.ka-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12px;color:var(--mut)}
+.ka-row .mono{color:var(--ink);font-size:12px}
+.ka-fut{color:var(--hi);font-weight:600}
 .card{--cc:var(--mahogany);background:var(--sheet);border:1px solid var(--line);border-top:4px solid var(--cc);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
 .card.c-cal{--cc:#8A6512}.card.c-hot{--cc:#9A3524}.card.c-latest{--cc:#6A6A53}.card.c-events{--cc:#3D5675}
 .card-h{display:flex;align-items:center;gap:9px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--sheet-h)}
@@ -238,8 +310,6 @@ body[data-view="kalendarz"] .c-cal,body[data-view="newsy"] .c-hot,body[data-view
 .c-inne,[data-cat="inne"]{--c:#857E70}
 .tag.cat{color:var(--c,var(--moss));background:#FFFFFF;background:color-mix(in srgb,var(--c,var(--moss)) 9%,#FFFFFF);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--moss)) 38%,transparent)}
 .tag.cat::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--moss))}
-#du-cats .chip[data-cat]:not([data-cat=""])::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c,var(--moss))}
-#du-cats .chip[aria-pressed="true"]::before{box-shadow:0 0 0 2px #FFFFFF}
 
 /* szybkie newsy */
 .hot{padding:14px 0 12px;border-bottom:1px solid var(--line)}
@@ -397,6 +467,8 @@ a.stat:hover{border-color:var(--sc);border-top-color:var(--sc)}
   <symbol id="i-du" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 7h6M9 10.5h4"/></symbol>
   <symbol id="i-norm" viewBox="0 0 24 24"><path d="M4 20.5V3.5l17 17z"/><path d="M8 16.5v-4.5l4.5 4.5zM4 7.5h2M4 11h2M4 14.5h1.5"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1.2-1.2"/></symbol>
+  <symbol id="i-law" viewBox="0 0 24 24"><path d="M12 3.5v16.5M7.5 20.5h9M4.5 7h15M12 5.2 4.5 7M12 5.2 19.5 7"/><path d="M4.5 7 2 13h5zM19.5 7 17 13h5z"/><circle cx="12" cy="3.5" r="1"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
   <symbol id="i-hot" viewBox="0 0 24 24"><path d="M12 21c-4 0-7-2.7-7-6.4 0-3.2 2.2-5 3.5-7 .4 2 1.6 3 2.5 3.4C11 7.2 12.5 4.6 14.5 3c-.3 2.6.8 4.6 2.2 6.3 1.3 1.6 2.3 3.4 2.3 5.3 0 3.7-3 6.4-7 6.4z"/></symbol>
   <symbol id="i-paper" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 8.5h7M7 12h7M7 15.5h4"/></symbol>
 </svg>
@@ -454,15 +526,19 @@ a.stat:hover{border-color:var(--sc);border-top-color:var(--sc)}
 <nav class="tabs" aria-label="Sekcje">
   <div class="tabs-in">
     <span class="lbl nav-lbl" data-i18n="navLbl"></span>
-    <a href="#nowosci"><svg class="ic" aria-hidden="true"><use href="#i-new"/></svg><b data-i18n="nav.news"></b><span id="n-news"></span></a>
-    <a href="#newsy"><svg class="ic" aria-hidden="true"><use href="#i-quick"/></svg><b data-i18n="nav.quick"></b><span id="n-quick"></span></a>
-    <a href="#wydarzenia"><svg class="ic" aria-hidden="true"><use href="#i-event"/></svg><b data-i18n="nav.events"></b><span id="n-events"></span></a>
-    <a href="#kalendarz"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><b data-i18n="nav.cal"></b><span id="n-cal"></span></a>
-    <a href="#obserwowane"><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg><b data-i18n="nav.watch"></b><span id="n-watch"></span></a>
-    <a href="#sejm"><svg class="ic" aria-hidden="true"><use href="#i-sejm"/></svg><b data-i18n="nav.sejm"></b><span id="n-sejm"></span></a>
-    <a href="#dziennik"><svg class="ic" aria-hidden="true"><use href="#i-du"/></svg><b data-i18n="nav.du"></b><span id="n-du"></span></a>
-    <a href="#normy"><svg class="ic" aria-hidden="true"><use href="#i-norm"/></svg><b data-i18n="nav.norms"></b><span id="n-norms"></span></a>
-    <a href="#zrodla"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><b data-i18n="nav.links"></b></a>
+    <a href="#prawo" class="nav-main nav-law"><svg class="ic" aria-hidden="true"><use href="#i-law"/></svg><b data-i18n="nav.law"></b><span data-n="law"></span></a>
+    <div class="nav-sub">
+      <a href="#prawo"><b data-i18n="nav.overview"></b></a>
+      <a href="#prawo/nowe"><b data-i18n="nav.news"></b><span data-n="news"></span></a>
+      <a href="#prawo/kalendarz"><b data-i18n="nav.cal"></b><span data-n="cal"></span></a>
+      <a href="#prawo/obserwowane"><b data-i18n="nav.watch"></b><span data-n="watch"></span></a>
+      <a href="#prawo/sejm"><b data-i18n="nav.sejm"></b><span data-n="sejm"></span></a>
+      <a href="#prawo/dziennik"><b data-i18n="nav.du"></b><span data-n="du"></span></a>
+      <a href="#prawo/zrodla"><b data-i18n="nav.links"></b></a>
+    </div>
+    <a href="#newsy" class="nav-main"><svg class="ic" aria-hidden="true"><use href="#i-quick"/></svg><b data-i18n="nav.quick"></b><span id="n-quick"></span></a>
+    <a href="#wydarzenia" class="nav-main"><svg class="ic" aria-hidden="true"><use href="#i-event"/></svg><b data-i18n="nav.events"></b><span id="n-events"></span></a>
+    <a href="#normy" class="nav-main"><svg class="ic" aria-hidden="true"><use href="#i-norm"/></svg><b data-i18n="nav.norms"></b><span id="n-norms"></span></a>
     <!-- rysunek: kolumna dorycka z wymiarem i różą wiatrów (własna grafika) -->
     <svg class="side-art" viewBox="0 0 200 232" aria-hidden="true" focusable="false">
       <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
@@ -487,15 +563,76 @@ a.stat:hover{border-color:var(--sc);border-top-color:var(--sc)}
 </nav>
 
 <main>
+ <!-- ===== DZIAŁ GŁÓWNY: PRAWO ===== -->
+ <div class="law" data-group="prawo">
+  <section class="law-hub" aria-labelledby="law-title">
+    <figure class="law-hero" id="law-hero">
+      <img alt="" decoding="async">
+      <div class="law-hero-in">
+        <span class="lbl" data-i18n="law.kicker"></span>
+        <h2 id="law-title" data-i18n="law.title"></h2>
+        <p data-i18n="law.sub"></p>
+        <p class="law-asof" id="law-asof"></p>
+      </div>
+      <figcaption></figcaption>
+    </figure>
+    <nav class="law-tabs" id="law-tabs">
+      <a href="#prawo"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><b data-i18n="nav.overview"></b></a>
+      <a href="#prawo/nowe"><svg class="ic" aria-hidden="true"><use href="#i-new"/></svg><b data-i18n="nav.news"></b><span data-n="news"></span></a>
+      <a href="#prawo/kalendarz"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><b data-i18n="nav.cal"></b><span data-n="cal"></span></a>
+      <a href="#prawo/obserwowane"><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg><b data-i18n="nav.watch"></b><span data-n="watch"></span></a>
+      <a href="#prawo/sejm"><svg class="ic" aria-hidden="true"><use href="#i-sejm"/></svg><b data-i18n="nav.sejm"></b><span data-n="sejm"></span></a>
+      <a href="#prawo/dziennik"><svg class="ic" aria-hidden="true"><use href="#i-du"/></svg><b data-i18n="nav.du"></b><span data-n="du"></span></a>
+      <a href="#prawo/zrodla"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><b data-i18n="nav.links"></b></a>
+    </nav>
+    <div class="law-cats" id="law-cats"></div>
+  </section>
+
   <div id="errors"></div>
 
-  <div class="stats" id="stats"></div>
+  <!-- Przegląd -->
+  <div class="stats" id="stats" data-tab="prawo"></div>
 
-  <section class="sheet quiz" id="s-pytanie" data-tab="nowosci" data-nobanner>
+  <div class="law-now" id="law-now" data-tab="prawo">
+    <section class="card c-new">
+      <div class="card-h"><svg class="ic" aria-hidden="true"><use href="#i-new"/></svg><h2 data-i18n="law.nowNews"></h2></div>
+      <div class="card-b" id="ln-news"></div>
+      <a class="card-more" href="#prawo/nowe" id="ln-news-more"></a>
+    </section>
+    <section class="card c-cal">
+      <div class="card-h"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><h2 data-i18n="law.nowCal"></h2></div>
+      <div class="card-b" id="ln-cal"></div>
+      <a class="card-more" href="#prawo/kalendarz" id="ln-cal-more"></a>
+    </section>
+    <section class="card c-sejm">
+      <div class="card-h"><svg class="ic" aria-hidden="true"><use href="#i-sejm"/></svg><h2 data-i18n="law.nowSejm"></h2></div>
+      <div class="card-b" id="ln-sejm"></div>
+      <a class="card-more" href="#prawo/sejm" id="ln-sejm-more"></a>
+    </section>
+  </div>
+
+  <section class="sheet" id="s-dzialy" data-tab="prawo" data-nobanner>
+    <div class="sheet-h"><div>
+      <h2 data-i18n="law.dzTitle"></h2>
+      <p data-i18n="law.dzSub"></p>
+    </div></div>
+    <div class="sheet-b"><div class="dz-grid" id="dz-grid"><p class="empty" data-i18n="loadingShort"></p></div></div>
+  </section>
+
+  <section class="sheet" id="s-kluczowe" data-tab="prawo" data-nobanner>
+    <div class="sheet-h">
+      <div><h2 data-i18n="law.keyTitle"></h2><p data-i18n="law.keySub"></p></div>
+      <a class="btn-ghost" href="#prawo/obserwowane" data-i18n="law.keyMore"></a>
+    </div>
+    <div class="sheet-b"><div class="ka-grid" id="ka-grid"><p class="empty" data-i18n="loadingShort"></p></div></div>
+  </section>
+
+  <section class="sheet quiz" id="s-pytanie" data-tab="prawo" data-nobanner>
     <div class="quiz-in" id="quiz" aria-live="polite"></div>
   </section>
 
-  <section class="sheet" id="s-nowosci" data-tab="nowosci">
+  <!-- Działy sekcji Prawo -->
+  <section class="sheet" id="s-nowosci" data-tab="prawo/nowe" data-nobanner>
     <div class="sheet-h">
       <div>
         <h2 data-i18n="newsTitle"></h2>
@@ -507,6 +644,53 @@ a.stat:hover{border-color:var(--sc);border-top-color:var(--sc)}
     </div>
     <div class="sheet-b" id="news"><p class="empty" data-i18n="loadingShort"></p></div>
   </section>
+
+  <section class="sheet" id="s-kalendarz" data-tab="prawo/kalendarz" data-nobanner hidden>
+    <div class="sheet-h"><div>
+      <h2 data-i18n="calTitle"></h2>
+      <p data-i18n="calSub"></p>
+    </div></div>
+    <div class="sheet-b" id="cal"><p class="empty" data-i18n="loadingShort"></p></div>
+  </section>
+
+  <section class="sheet" id="s-obserwowane" data-tab="prawo/obserwowane" data-nobanner hidden>
+    <div class="sheet-h"><div>
+      <h2 data-i18n="watchTitle"></h2>
+      <p data-i18n="watchSub"></p>
+    </div></div>
+    <div class="sheet-b" id="watch"><p class="empty" data-i18n="loadingShort"></p></div>
+  </section>
+
+  <section class="sheet" id="s-sejm" data-tab="prawo/sejm" data-nobanner hidden>
+    <div class="sheet-h"><div>
+      <h2 data-i18n="sejmTitle"></h2>
+      <p id="sejm-sub"></p>
+    </div></div>
+    <div class="sheet-b" id="sejm-list"><p class="empty" data-i18n="loadingShort"></p></div>
+  </section>
+
+  <section class="sheet" id="s-dziennik" data-tab="prawo/dziennik" data-nobanner hidden>
+    <div class="sheet-h"><div>
+      <h2 data-i18n="duTitle"></h2>
+      <p data-i18n="duSub"></p>
+    </div></div>
+    <div class="sheet-b">
+      <div class="tools">
+        <input type="search" id="q" data-i18n-ph="filter" aria-label="Filtr">
+        <label><input type="checkbox" id="low"> <span data-i18n="showLow"></span></label>
+      </div>
+      <div id="du"><p class="empty" data-i18n="loadingShort"></p></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="s-zrodla" data-tab="prawo/zrodla" data-nobanner hidden>
+    <div class="sheet-h"><div>
+      <h2 data-i18n="linksTitle"></h2>
+      <p data-i18n="linksSub"></p>
+    </div></div>
+    <div class="sheet-b"><div class="links" id="links"></div></div>
+  </section>
+ </div>
 
   <section class="sheet" id="s-newsy" data-tab="newsy" hidden>
     <div class="sheet-h"><div>
@@ -543,45 +727,6 @@ a.stat:hover{border-color:var(--sc);border-top-color:var(--sc)}
     </div>
   </section>
 
-  <section class="sheet" id="s-kalendarz" data-tab="kalendarz" hidden>
-    <div class="sheet-h"><div>
-      <h2 data-i18n="calTitle"></h2>
-      <p data-i18n="calSub"></p>
-    </div></div>
-    <div class="sheet-b" id="cal"><p class="empty" data-i18n="loadingShort"></p></div>
-  </section>
-
-  <section class="sheet" id="s-obserwowane" data-tab="obserwowane" hidden>
-    <div class="sheet-h"><div>
-      <h2 data-i18n="watchTitle"></h2>
-      <p data-i18n="watchSub"></p>
-    </div></div>
-    <div class="sheet-b" id="watch"><p class="empty" data-i18n="loadingShort"></p></div>
-  </section>
-
-  <section class="sheet" id="s-sejm" data-tab="sejm" hidden>
-    <div class="sheet-h"><div>
-      <h2 data-i18n="sejmTitle"></h2>
-      <p id="sejm-sub"></p>
-    </div></div>
-    <div class="sheet-b" id="sejm-list"><p class="empty" data-i18n="loadingShort"></p></div>
-  </section>
-
-  <section class="sheet" id="s-dziennik" data-tab="dziennik" hidden>
-    <div class="sheet-h"><div>
-      <h2 data-i18n="duTitle"></h2>
-      <p data-i18n="duSub"></p>
-    </div></div>
-    <div class="sheet-b">
-      <div class="chips" id="du-cats" style="padding-top:14px"></div>
-      <div class="tools">
-        <input type="search" id="q" data-i18n-ph="filter" aria-label="Filtr">
-        <label><input type="checkbox" id="low"> <span data-i18n="showLow"></span></label>
-      </div>
-      <div id="du"><p class="empty" data-i18n="loadingShort"></p></div>
-    </div>
-  </section>
-
   <section class="sheet" id="s-normy" data-tab="normy" hidden>
     <div class="sheet-h"><div>
       <h2 data-i18n="normsTitle"></h2>
@@ -599,13 +744,6 @@ a.stat:hover{border-color:var(--sc);border-top-color:var(--sc)}
     </div>
   </section>
 
-  <section class="sheet" id="s-zrodla" data-tab="zrodla" hidden>
-    <div class="sheet-h"><div>
-      <h2 data-i18n="linksTitle"></h2>
-      <p data-i18n="linksSub"></p>
-    </div></div>
-    <div class="sheet-b"><div class="links" id="links"></div></div>
-  </section>
 
   <section class="sheet doc" id="s-prywatnosc" data-tab="prywatnosc" data-nobanner hidden>
     <div class="sheet-h"><div><h2 data-i18n="privTitle"></h2><p class="doc-upd"></p></div></div>
@@ -625,7 +763,7 @@ a.stat:hover{border-color:var(--sc);border-top-color:var(--sc)}
   <section class="card c-cal">
     <div class="card-h"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><h2 data-i18n="railCal"></h2></div>
     <div class="card-b" id="r-cal"></div>
-    <a class="card-more" href="#kalendarz" data-i18n="railCalMore"></a>
+    <a class="card-more" href="#prawo/kalendarz" data-i18n="railCalMore"></a>
   </section>
   <section class="card c-hot">
     <div class="card-h"><svg class="ic" aria-hidden="true"><use href="#i-hot"/></svg><h2 data-i18n="railHot"></h2></div>
@@ -1394,8 +1532,21 @@ const I18N = {
     evMediaSub: 'Artykuły o targach, konferencjach i festiwalach z ostatnich 14 dni (Google News), odświeżane automatycznie co 3 godziny.',
     evMediaNone: 'Brak artykułów w tym zakresie.',
     evNote: 'Wydarzenia z dopiskiem „termin do potwierdzenia” podajemy na podstawie poprzednich edycji lub serwisów branżowych – organizator nie ogłosił jeszcze oficjalnej daty. Przycisk „Do kalendarza” pobiera plik .ics dla Google, Outlooka i iPhone’a.',
-    nav: { news: 'Nowości', quick: 'Szybkie newsy', events: 'Wydarzenia', norms: 'Normy', cal: 'Kalendarz', watch: 'Obserwowane akty', sejm: 'Projekty w Sejmie', du: 'Dziennik Ustaw', links: 'Źródła' },
-    quickTitle: 'Szybkie newsy',
+    nav: { law: 'Prawo', overview: 'Przegląd', news: 'Nowe zmiany', quick: 'Szybkie newsy', events: 'Wydarzenia', norms: 'Normy', cal: 'Wchodzi w życie', watch: 'Kluczowe akty', sejm: 'Projekty w Sejmie', du: 'Dziennik Ustaw', links: 'Źródła' },
+    law: {
+      kicker: 'Dział główny · prawo budowlane i planistyczne',
+      title: 'Prawo budowlane na bieżąco',
+      sub: 'Wszystko w jednym miejscu: nowe akty z Dziennika Ustaw, nowelizacje kluczowych aktów, terminy wejścia w życie i projekty w Sejmie. Dane z oficjalnego API Sejmu, pobierane przy każdym otwarciu strony.',
+      asof: 'Stan na {n}', tabsLbl: 'Działy sekcji Prawo', catLbl: 'Dział tematyczny', allCats: 'Wszystkie działy',
+      nowNews: 'Nowe zmiany', nowCal: 'Wchodzi w życie', nowSejm: 'W Sejmie',
+      moreNews: 'Wszystkie zmiany ({n})', moreCal: 'Pełny kalendarz ({n})', moreSejm: 'Wszystkie projekty ({n})',
+      dzTitle: 'Działy prawa',
+      dzSub: 'Akty z ostatnich 12 miesięcy pogrupowane tematycznie. Kliknij dział, a cała sekcja Prawo pokaże tylko to, co go dotyczy.',
+      dzActs: 'aktów w 12 mies.', dzCal: 'wchodzi w życie', dzSejm: 'w Sejmie', dzWatch: 'kluczowe akty', dzLast: 'ostatni',
+      keyTitle: 'Kluczowe akty – stan na dziś', keySub: 'Status, ostatnia nowelizacja i zaplanowane zmiany najważniejszych aktów dla architekta.', keyMore: 'Szczegóły',
+      keyLast: 'ostatnia zmiana', keyFut: 'zaplanowane: {n}', keyNoFut: 'brak zaplanowanych zmian',
+      catEmpty: 'W dziale „{c}” nic tu nie ma.', catAll: 'Pokaż wszystkie działy'
+    },    quickTitle: 'Szybkie newsy',
     quickSub: 'Najświeższe wiadomości z architektury i budownictwa z całego świata, odświeżane automatycznie co 3 godziny.',
     newsUpdated: 'Ostatnia aktualizacja: {n}, działające źródła: {s}.',
     hotTitle: 'Gorące tematy dnia',
@@ -1407,13 +1558,13 @@ const I18N = {
     viaGN: 'przez Google News', justNow: 'przed chwilą', minAgo: '{n} min temu', hAgo: '{n} godz. temu',
     newsNote: 'Źródła: ArchDaily, Dezeen, designboom, Global Construction Review, Construction Dive, Inżynier Budownictwa oraz Google News (świat i Polska). Pokazujemy tytuły i krótkie zajawki z kanałów RSS – całe artykuły czytasz u źródła.',
     stats: ['nowe od poprzedniej wizyty', 'zmiany z ostatnich {n} dni', 'wchodzi w życie w 90 dni', 'projektów ustaw w toku', 'obserwowanych aktów'],
-    newsTitle: 'Nowości',
+    newsTitle: 'Nowe zmiany w prawie',
     newsSub: 'Nowe akty w Dzienniku Ustaw, nowelizacje obserwowanych aktów i ruch w Sejmie. Znacznik „NOWE” oznacza rzeczy, których nie było przy Twojej poprzedniej wizycie.',
     period: 'Okres:', daysOpt: '{n} dni', newsEmpty: 'W ciągu ostatnich {n} dni nic się nie zmieniło. Wybierz dłuższy okres.',
     calTitle: 'Kalendarz – co wchodzi w życie',
     calSub: 'Daty wejścia w życie aktów z Dziennika Ustaw, zaplanowane nowelizacje obserwowanych aktów i terminy z dyrektywy EPBD.',
     calEmpty: 'Nic nie jest zaplanowane.',
-    watchTitle: 'Obserwowane akty',
+    watchTitle: 'Kluczowe akty dla architekta',
     watchSub: 'Najważniejsze akty dla architekta. Strona sprawdza ich nowelizacje, akty wykonawcze, teksty jednolite i uchylenia.',
     watchFail: 'Nie udało się pobrać danych tego aktu.',
     sejmTitle: 'Projekty ustaw w Sejmie',
@@ -1489,8 +1640,21 @@ const I18N = {
     evMediaSub: 'Articles about trade fairs, conferences and festivals from the last 14 days (Google News), refreshed automatically every 3 hours.',
     evMediaNone: 'No articles in this range.',
     evNote: 'Events marked “date to be confirmed” are based on previous editions or industry listings – the organiser has not announced an official date yet. “Add to calendar” downloads an .ics file for Google, Outlook and iPhone.',
-    nav: { news: 'What’s new', quick: 'Quick news', events: 'Events', norms: 'Standards', cal: 'Calendar', watch: 'Watched acts', sejm: 'Bills in the Sejm', du: 'Journal of Laws', links: 'Sources' },
-    quickTitle: 'Quick news',
+    nav: { law: 'Law', overview: 'Overview', news: 'Latest changes', quick: 'Quick news', events: 'Events', norms: 'Standards', cal: 'Entering into force', watch: 'Key acts', sejm: 'Bills in the Sejm', du: 'Journal of Laws', links: 'Sources' },
+    law: {
+      kicker: 'Main section · building and planning law',
+      title: 'Polish building law, live',
+      sub: 'Everything in one place: new acts from the Journal of Laws, amendments to key acts, entry-into-force dates and bills in the Sejm. Data from the official Sejm API, fetched every time you open the page.',
+      asof: 'As of {n}', tabsLbl: 'Law section areas', catLbl: 'Topic', allCats: 'All topics',
+      nowNews: 'Latest changes', nowCal: 'Entering into force', nowSejm: 'In the Sejm',
+      moreNews: 'All changes ({n})', moreCal: 'Full calendar ({n})', moreSejm: 'All bills ({n})',
+      dzTitle: 'Areas of law',
+      dzSub: 'Acts from the last 12 months grouped by topic. Click a topic and the whole Law section shows only what concerns it.',
+      dzActs: 'acts in 12 months', dzCal: 'entering into force', dzSejm: 'in the Sejm', dzWatch: 'key acts', dzLast: 'latest',
+      keyTitle: 'Key acts – status today', keySub: 'Status, last amendment and scheduled changes of the acts that matter most to architects.', keyMore: 'Details',
+      keyLast: 'last change', keyFut: 'scheduled: {n}', keyNoFut: 'no scheduled changes',
+      catEmpty: 'Nothing here in “{c}”.', catAll: 'Show all topics'
+    },    quickTitle: 'Quick news',
     quickSub: 'The latest architecture and construction news from around the world, refreshed automatically every 3 hours.',
     newsUpdated: 'Last update: {n}, sources working: {s}.',
     hotTitle: 'Today’s hot topics',
@@ -1502,13 +1666,13 @@ const I18N = {
     viaGN: 'via Google News', justNow: 'just now', minAgo: '{n} min ago', hAgo: '{n} h ago',
     newsNote: 'Sources: ArchDaily, Dezeen, designboom, Global Construction Review, Construction Dive, Inżynier Budownictwa and Google News (world and Poland). We show headlines and short excerpts from RSS feeds – read full articles at the source.',
     stats: ['new since your previous visit', 'changes in the last {n} days', 'entering into force within 90 days', 'bills in progress', 'watched acts'],
-    newsTitle: 'What’s new',
+    newsTitle: 'Latest legal changes',
     newsSub: 'New acts in the Journal of Laws, amendments to watched acts and activity in the Sejm. “NEW” marks items that were not there on your previous visit.',
     period: 'Period:', daysOpt: '{n} days', newsEmpty: 'Nothing changed in the last {n} days. Pick a longer period.',
     calTitle: 'Calendar – what enters into force',
     calSub: 'Entry-into-force dates of acts from the Journal of Laws, scheduled amendments to watched acts and EPBD deadlines.',
     calEmpty: 'Nothing is scheduled.',
-    watchTitle: 'Watched acts',
+    watchTitle: 'Key acts for architects',
     watchSub: 'The key acts for architects. The page checks their amendments, implementing acts, consolidated texts and repeals.',
     watchFail: 'Could not fetch this act.',
     sejmTitle: 'Bills in the Sejm',
@@ -1552,8 +1716,14 @@ const API = 'https://api.sejm.gov.pl';
 const LS_STATE = 'prawo-planu:stan:v1';
 const LS_WIN = 'prawo-planu:okres';
 const LS_LANG = 'prawo-planu:jezyk';
-const TABS = ['nowosci', 'newsy', 'wydarzenia', 'kalendarz', 'obserwowane', 'sejm', 'dziennik', 'normy', 'zrodla', 'prywatnosc', 'nota-prawna', 'licencje'];
-const STAT_TABS = ['nowosci', 'nowosci', 'kalendarz', 'sejm', 'obserwowane'];
+// Sekcja Prawo ma działy: #prawo (przegląd), #prawo/nowe, #prawo/kalendarz itd.
+const TABS = ['prawo', 'prawo/nowe', 'prawo/kalendarz', 'prawo/obserwowane', 'prawo/sejm', 'prawo/dziennik', 'prawo/zrodla',
+  'newsy', 'wydarzenia', 'normy', 'prywatnosc', 'nota-prawna', 'licencje'];
+// stare adresy zakładek (zakładki, linki udostępnione wcześniej) prowadzą do nowych działów
+const LEGACY_TABS = { nowosci: 'prawo/nowe', kalendarz: 'prawo/kalendarz', obserwowane: 'prawo/obserwowane', sejm: 'prawo/sejm', dziennik: 'prawo/dziennik', zrodla: 'prawo/zrodla' };
+const STAT_TABS = ['prawo/nowe', 'prawo/nowe', 'prawo/kalendarz', 'prawo/sejm', 'prawo/obserwowane'];
+// zdjęcie w nagłówku sekcji Prawo zmienia się razem z działem
+const LAW_PHOTO = { 'prawo': 'sejm', 'prawo/nowe': 'nowosci', 'prawo/kalendarz': 'kalendarz', 'prawo/obserwowane': 'obserwowane', 'prawo/sejm': 'sejm', 'prawo/dziennik': 'dziennik', 'prawo/zrodla': 'zrodla' };
 const REF_TYPES = {
   'Akty zmieniające': 'amend',
   'Akty wykonawcze': 'exec',
@@ -1676,6 +1846,8 @@ function applyStatic() {
   }
   $('.rail').setAttribute('aria-label', T.railLbl);
   $('nav.tabs').setAttribute('aria-label', T.navLbl);
+  $('#law-tabs').setAttribute('aria-label', T.law.tabsLbl);
+  setLawHero(inGroup('prawo', currentTab()) ? currentTab() : 'prawo');
   railCal();
   renderDocs();
   renderBanners();
@@ -1892,7 +2064,7 @@ function buildNews(m, win) {
     const d = daysFromToday(a.promulgation);
     if (!(a.isNew || (d != null && d >= -win && d <= 0))) continue;
     out.push({
-      date: a.promulgation, isNew: a.isNew,
+      date: a.promulgation, isNew: a.isNew, cats: a.cats,
       tags: tagNew(a.isNew) + tagKind(`${T.lbl.dzu} · ${typeText(a.type)}`) + tagPrio(a.prio) + tagCat(a.cats[0]),
       title: a.title, url: actUrl(a.eli),
       meta: `<span class="mono">${esc(a.display)}</span>${isapLink(a.address, a.eli)}`,
@@ -1905,7 +2077,7 @@ function buildNews(m, win) {
     if (!(r.isNew || inWin)) continue;
     const t = m.titles[r.id];
     out.push({
-      date: r.date, isNew: r.isNew,
+      date: r.date, isNew: r.isNew, cats: [w.cat],
       tags: tagNew(r.isNew) + tagKind(refLabel(r)) + tagPrio('wysoki') + tagCat(w.cat),
       title: `${nameOf(w)}: ${t ? t.t : displayAddr(r.id)}`, url: actUrl(r.id),
       meta: `<span class="mono">${esc(t ? t.d : displayAddr(r.id))}</span>${isapLink(t && t.a, r.id)}`,
@@ -1916,7 +2088,7 @@ function buildNews(m, win) {
     const d = daysFromToday(p.change);
     if (!(p.isNew || (d != null && d >= -win))) continue;
     out.push({
-      date: short(p.change), isNew: p.isNew,
+      date: short(p.change), isNew: p.isNew, cats: p.cats || [], status: p.status,
       tags: tagNew(p.isNew) + tagKind(`${T.lbl.sejm} · ${statusText(p.status)}`),
       title: p.title, url: p.url,
       meta: `${esc(T.lbl.print)} <span class="mono">${esc(p.number)}</span>${p.desc ? ' · ' + esc(p.desc) : ''}`,
@@ -1933,7 +2105,7 @@ function buildCalendar(m) {
     if (a.prio === 'niski') continue;
     const d = daysFromToday(a.entry);
     if (d != null && d >= 0 && d <= CONFIG.calendarDays) {
-      map.set(a.eli + '|' + a.entry, { date: a.entry, title: a.title, url: actUrl(a.eli), src: T.lbl.journal, prio: a.prio, meta: a.display, cat: a.cats[0] });
+      map.set(a.eli + '|' + a.entry, { date: a.entry, title: a.title, url: actUrl(a.eli), src: T.lbl.journal, prio: a.prio, meta: a.display, cat: a.cats[0], cats: a.cats });
     }
   }
   for (const w of m.watched) for (const r of w.future) {
@@ -1945,26 +2117,48 @@ function buildCalendar(m) {
     const names = prev && prev.watchNames ? prev.watchNames.concat(nameOf(w)) : [nameOf(w)];
     map.set(key, {
       date: r.date, title: t ? t.t : displayAddr(r.id), url: actUrl(r.id), prio: 'wysoki',
-      src: `${T.lbl.amends}: ${names.join(', ')}`, watchNames: names, meta: t ? t.d : displayAddr(r.id), cat: w.cat
+      src: `${T.lbl.amends}: ${names.join(', ')}`, watchNames: names, meta: t ? t.d : displayAddr(r.id), cat: w.cat, cats: [w.cat]
     });
   }
   for (const t of CONFIG.terms) {
     const d = daysFromToday(t.date);
-    if (d != null && d >= 0) map.set('T|' + t.date + t.pl, { date: t.date, title: t[lang] || t.pl, url: t.url, src: (lang === 'en' ? 'EU' : 'UE') + ' – EPBD 2024/1275', prio: 'sredni', meta: '', cat: 'energia' });
+    if (d != null && d >= 0) map.set('T|' + t.date + t.pl, { date: t.date, title: t[lang] || t.pl, url: t.url, src: (lang === 'en' ? 'EU' : 'UE') + ' – EPBD 2024/1275', prio: 'sredni', meta: '', cat: 'energia', cats: ['energia'] });
   }
   return [...map.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/* ============ SEKCJA PRAWO: dział tematyczny (wspólny filtr) ============ */
+let lawCat = '';
+const inCat = cats => !lawCat || (cats || []).includes(lawCat);
+const catName = c => (T.cats && T.cats[c]) || c;
+const setN = (k, v) => document.querySelectorAll(`[data-n="${k}"]`).forEach(s => { s.textContent = v; });
+// pusty wynik przy wybranym dziale: powiedz to wprost i daj przycisk „pokaż wszystkie”
+function catEmpty(msg) {
+  return lawCat
+    ? `<p class="empty cat-note">${esc(T.law.catEmpty.replace('{c}', catName(lawCat)))} <button type="button" class="btn-ghost" data-lawcat="">${esc(T.law.catAll)}</button></p>`
+    : `<p class="empty">${esc(msg)}</p>`;
 }
 
 function render() {
   const m = model;
   if (!m) return;
   const win = currentWindow();
-  const news = buildNews(m, win);
-  const cal = buildCalendar(m);
-  const activeP = m.procs.filter(p => p.status === 'w toku').sort((a, b) => b.change.localeCompare(a.change));
-  const doneP = m.procs.filter(p => p.status !== 'w toku' && (daysFromToday(p.change) ?? -9999) >= -365).sort((a, b) => b.change.localeCompare(a.change));
-  const newCount = news.filter(n => n.isNew).length;
-  const cal90 = cal.filter(c => daysFromToday(c.date) <= 90).length;
+  const newsAll = buildNews(m, win);
+  const calAll = buildCalendar(m);
+  const activeAll = m.procs.filter(p => p.status === 'w toku').sort((a, b) => b.change.localeCompare(a.change));
+  const doneAll = m.procs.filter(p => p.status !== 'w toku' && (daysFromToday(p.change) ?? -9999) >= -365).sort((a, b) => b.change.localeCompare(a.change));
+  const actsAll = m.acts.slice().sort((a, b) => b.promulgation.localeCompare(a.promulgation));
+  const counts = {};
+  actsAll.forEach(a => a.cats.forEach(c => { counts[c] = (counts[c] || 0) + 1; }));
+  // filtr działu tematycznego obowiązuje we wszystkich działach sekcji Prawo (przegląd pokazuje całość)
+  const news = newsAll.filter(n => inCat(n.cats));
+  const cal = calAll.filter(c => inCat(c.cats));
+  const activeP = activeAll.filter(p => inCat(p.cats));
+  const doneP = doneAll.filter(p => inCat(p.cats));
+  const watched = m.watched.filter(w => inCat([w.cat || 'inne']));
+  const acts = actsAll.filter(a => inCat(a.cats));
+  const newCount = newsAll.filter(n => n.isNew).length;
+  const cal90 = calAll.filter(c => daysFromToday(c.date) <= 90).length;
 
   // nagłówek i liczby
   $('#asof').textContent = fmtDateTime(m.at);
@@ -1973,28 +2167,38 @@ function render() {
   $('#status-text').textContent = `${T.updated} ${fmtDateTime(m.at)} · ${m.requests} ${T.requests} · ${(m.ms / 1000).toFixed(1).replace('.', lang === 'pl' ? ',' : '.')} s` +
     (m.firstVisit ? ` · ${T.firstNote}` : '') +
     (m.errors.length ? ` · ${T.problems}: ${m.errors.length}` : '');
-  const tiles = [newCount, news.length, cal90, activeP.length, m.watched.length];
+  $('#law-asof').textContent = fill(T.law.asof, fmtDateTime(m.at));
+  const tiles = [newCount, newsAll.length, cal90, activeAll.length, m.watched.length];
   $('#stats').innerHTML = tiles.map((n, i) => `<a class="stat s${i}${i === 0 && n > 0 ? ' is-new' : ''}" href="#${STAT_TABS[i]}"><b>${n}</b><span>${esc(fill(T.stats[i], win))}</span></a>`).join('');
   countUp();
-  $('#n-news').textContent = news.length;
-  $('#n-cal').textContent = cal.length;
-  $('#n-watch').textContent = m.watched.length;
-  $('#n-sejm').textContent = activeP.length;
-  $('#n-du').textContent = m.acts.length;
+  setN('law', newsAll.length);
+  setN('news', news.length);
+  setN('cal', cal.length);
+  setN('watch', watched.length);
+  setN('sejm', activeP.length);
+  setN('du', acts.length);
+
+  // wybór działu tematycznego (kolor = kolor kategorii)
+  if (lawCat && !counts[lawCat] && !m.watched.some(w => w.cat === lawCat)) lawCat = '';
+  $('#law-cats').innerHTML = `<span class="lbl">${esc(T.law.catLbl)}</span>` +
+    `<button type="button" class="chip" data-cat="" aria-pressed="${!lawCat}">${esc(T.law.allCats)}</button>` +
+    CAT_ORDER.filter(c => counts[c] || c === lawCat).map(c => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${lawCat === c}">${esc(catName(c))}<b>${counts[c] || 0}</b></button>`).join('');
 
   // błędy
   $('#errors').innerHTML = m.errors.length
     ? `<div class="alert"><b>${esc(T.errTitle)}</b> ${esc(T.errHint)}<ul>${m.errors.map(e => `<li>${esc(T[e.k] || e.k)}${e.d ? ` (${esc(e.d)})` : ''}: ${esc(e.m)}</li>`).join('')}</ul></div>`
     : '';
 
-  // nowości
+  renderLawOverview(m, { newsAll, calAll, activeAll, actsAll, counts, win });
+
+  // nowe zmiany
   $('#news').innerHTML = news.length
     ? `<ul class="rows">${news.map(n => rowHtml({ date: n.date, sub: daysLabel(n.date), tags: n.tags, title: n.title, url: n.url, meta: n.meta, side: n.side })).join('')}</ul>`
-    : `<p class="empty">${esc(fill(T.newsEmpty, win))}</p>`;
+    : catEmpty(fill(T.newsEmpty, win));
 
   // kalendarz z podziałem na miesiące
   if (!cal.length) {
-    $('#cal').innerHTML = `<p class="empty">${esc(T.calEmpty)}</p>`;
+    $('#cal').innerHTML = catEmpty(T.calEmpty);
   } else {
     let html = '', month = '';
     for (const c of cal) {
@@ -2010,7 +2214,7 @@ function render() {
     $('#cal').innerHTML = html + '</ul>';
   }
 
-  // obserwowane akty – pogrupowane w kategorie
+  // kluczowe (obserwowane) akty – pogrupowane w kategorie
   const watchRow = w => {
     const last = w.past[0];
     const lastHtml = last
@@ -2022,7 +2226,7 @@ function render() {
       ? [...byDate.entries()].map(([d, list]) => `<a href="${esc(actUrl(list[0].id))}" target="_blank" rel="noopener"><b>${esc(fmtDate(d))}${list.length > 1 ? ' ×' + list.length : ''}</b></a>`).join('') + `<small>${esc(daysLabel(w.future[0].date))}</small>`
       : `<small>${esc(T.lbl.none)}</small>`;
     // najnowszy tekst jednolity – to z niego architekt korzysta na co dzień
-    const tj = w.refs.filter(r => r.kind === 'consolidated').sort((a, b) => eliNum(b.id) - eliNum(a.id))[0];
+    const tj = latestConsolidated(w);
     const tjHtml = tj ? ` · ${esc(T.kinds.consolidated)}: <a href="${esc(actUrl(tj.id))}" target="_blank" rel="noopener">${esc(displayAddr(tj.id))}</a>` : '';
     return `<li class="row w">` +
       `<div class="r-main"><a class="t" href="${esc(actUrl(tj ? tj.id : w.eli))}" target="_blank" rel="noopener"><b>${esc(nameOf(w))}</b></a>` +
@@ -2032,10 +2236,12 @@ function render() {
       `<div class="r-col"><span class="lbl">${esc(T.lbl.lastAmend)}</span>${lastHtml}</div>` +
       `<div class="r-col"><span class="lbl">${esc(T.lbl.scheduled)}</span>${futHtml}</div></li>`;
   };
-  $('#watch').innerHTML = CAT_ORDER.map(c => {
-    const ws = m.watched.filter(w => (w.cat || 'inne') === c);
-    return ws.length ? `<h3 class="month">${esc(T.cats[c])}</h3><ul class="rows">${ws.map(watchRow).join('')}</ul>` : '';
-  }).join('');
+  $('#watch').innerHTML = watched.length
+    ? CAT_ORDER.map(c => {
+        const ws = watched.filter(w => (w.cat || 'inne') === c);
+        return ws.length ? `<h3 class="month">${esc(T.cats[c])}</h3><ul class="rows">${ws.map(watchRow).join('')}</ul>` : '';
+      }).join('')
+    : catEmpty(T.lbl.none);
 
   // Sejm
   const procRow = p => rowHtml({
@@ -2046,43 +2252,77 @@ function render() {
     side: p.eli ? `<span class="lbl">${esc(T.lbl.published)}</span><a href="${esc(actUrl(p.eli))}" target="_blank" rel="noopener"><b>${esc(displayAddr(p.eli))}</b></a>` : ''
   });
   $('#sejm-list').innerHTML =
-    (activeP.length ? `<ul class="rows">${activeP.map(procRow).join('')}</ul>` : `<p class="empty">${esc(T.sejmEmpty)}</p>`) +
+    (activeP.length ? `<ul class="rows">${activeP.map(procRow).join('')}</ul>` : catEmpty(T.sejmEmpty)) +
     (doneP.length ? `<details><summary>${esc(T.sejmDone)} (${doneP.length})</summary><ul class="rows">${doneP.map(procRow).join('')}</ul></details>` : '');
 
-  // Dziennik Ustaw – filtr kategorii (akt może należeć do kilku)
-  const acts = m.acts.slice().sort((a, b) => b.promulgation.localeCompare(a.promulgation));
-  const counts = {};
-  acts.forEach(a => a.cats.forEach(c => { counts[c] = (counts[c] || 0) + 1; }));
-  if (duCat && !counts[duCat]) duCat = '';
-  $('#du-cats').innerHTML = `<button type="button" class="chip" data-cat="" aria-pressed="${!duCat}">${esc(T.allCats)}<b>${acts.length}</b></button>` +
-    CAT_ORDER.filter(c => counts[c]).map(c => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${duCat === c}">${esc(T.cats[c])}<b>${counts[c]}</b></button>`).join('');
+  // Dziennik Ustaw (akt może należeć do kilku działów)
   $('#du').innerHTML = acts.length
     ? `<ul class="rows" id="du-list">${acts.map(a => rowHtml({
         date: a.promulgation, sub: T.lbl.promulgated,
         tags: tagNew(a.isNew) + tagPrio(a.prio) + tagStatus(a.status) + a.cats.slice(0, 2).map(tagCat).join(''),
         title: a.title, url: actUrl(a.eli), meta: `<span class="mono">${esc(a.display)}</span>${a.type ? ' · ' + esc(typeText(a.type)) : ''}${isapLink(a.address, a.eli)}`,
         side: a.entry ? `<span class="lbl">${esc(T.lbl.inForceFrom)}</span><b>${esc(fmtDate(a.entry))}</b>` : '',
-        attrs: ` data-p="${esc(a.prio)}" data-cats=" ${esc(a.cats.join(' '))} "`
+        attrs: ` data-p="${esc(a.prio)}"`
       })).join('')}</ul><p class="empty" id="du-none" hidden>${esc(T.duNone)}</p>`
-    : `<p class="empty">${esc(T.duEmpty)}</p>`;
+    : catEmpty(T.duEmpty);
   filterDu();
   railCal();
   reveal(document.querySelector('main'));
 }
 
-let duCat = '';
+const latestConsolidated = w => w.refs.filter(r => r.kind === 'consolidated').sort((a, b) => eliNum(b.id) - eliNum(a.id))[0];
+
+// Przegląd sekcji Prawo: najważniejsze teraz, działy tematyczne, stan kluczowych aktów
+function renderLawOverview(m, d) {
+  const li = (date, sub, tag, title, url) => `<li><div class="rl-top"><span class="rl-date">${esc(date)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}${tag || ''}</div>` +
+    `<a class="rl-t" href="${esc(url)}" target="_blank" rel="noopener">${esc(title)}</a></li>`;
+  const list = (arr, fn, empty) => arr.length ? `<ul>${arr.map(fn).join('')}</ul>` : `<p class="empty">${esc(empty)}</p>`;
+  $('#ln-news').innerHTML = list(d.newsAll.slice(0, 5), n => li(fmtDate(n.date), daysLabel(n.date), tagNew(n.isNew) + tagCat(n.cats && n.cats[0]), n.title, n.url), fill(T.newsEmpty, d.win));
+  $('#ln-news-more').textContent = fill(T.law.moreNews, d.newsAll.length);
+  const upcoming = d.calAll.filter(c => daysFromToday(c.date) >= 0);
+  $('#ln-cal').innerHTML = list(upcoming.slice(0, 5), c => li(fmtDate(c.date), daysLabel(c.date), tagCat(c.cat), c.title, c.url), T.calEmpty);
+  $('#ln-cal-more').textContent = fill(T.law.moreCal, upcoming.length);
+  $('#ln-sejm').innerHTML = list(d.activeAll.slice(0, 5), p => li(fmtDate(short(p.change)), T.lbl.lastChange, tagCat(p.cats && p.cats[0]), p.title, p.url), T.sejmEmpty);
+  $('#ln-sejm-more').textContent = fill(T.law.moreSejm, d.activeAll.length);
+
+  // działy prawa: kafelek na kategorię; kliknięcie ustawia filtr i otwiera dział z treścią
+  $('#dz-grid').innerHTML = CAT_ORDER.filter(c => c !== 'inne' || d.counts.inne).map(c => {
+    const acts = d.actsAll.filter(a => a.cats.includes(c));
+    const calN = d.calAll.filter(x => (x.cats || []).includes(c) && daysFromToday(x.date) >= 0).length;
+    const sejmN = d.activeAll.filter(p => (p.cats || []).includes(c)).length;
+    const watchN = m.watched.filter(w => (w.cat || 'inne') === c).length;
+    const href = acts.length ? '#prawo/dziennik' : watchN ? '#prawo/obserwowane' : sejmN ? '#prawo/sejm' : '#prawo/kalendarz';
+    const last = acts[0];
+    return `<a class="dz c-${c}${acts.length || calN || sejmN || watchN ? '' : ' is-empty'}" href="${href}" data-cat="${c}">` +
+      `<h3>${esc(catName(c))}</h3>` +
+      `<div class="dz-num"><b>${acts.length}</b>${esc(T.law.dzActs)}</div>` +
+      `<div class="dz-meta"><span><b>${calN}</b> ${esc(T.law.dzCal)}</span><span><b>${sejmN}</b> ${esc(T.law.dzSejm)}</span><span><b>${watchN}</b> ${esc(T.law.dzWatch)}</span></div>` +
+      (last ? `<div class="dz-last"><small>${esc(T.law.dzLast)} ${esc(fmtDate(last.promulgation))}</small> ${esc(last.title)}</div>` : '') +
+      `</a>`;
+  }).join('');
+
+  // kluczowe akty: status, ostatnia zmiana, zaplanowane zmiany
+  $('#ka-grid').innerHTML = m.watched.map(w => {
+    const last = w.past[0];
+    const tj = latestConsolidated(w);
+    const cat = w.cat || 'inne';
+    return `<a class="ka c-${esc(cat)}" href="${esc(actUrl(tj ? tj.id : w.eli))}" target="_blank" rel="noopener">` +
+      `<b>${esc(nameOf(w))}</b>` +
+      `<div class="ka-row">${tagStatus(w.status) || esc(w.ok ? '' : T.watchFail)}${tagCat(cat)}</div>` +
+      `<div class="ka-row">${esc(T.law.keyLast)}: <span class="mono">${last ? esc(fmtDate(last.date)) : '—'}</span>${last ? ' · ' + esc(daysLabel(last.date)) : ''}</div>` +
+      `<div class="ka-row">${w.future.length ? `<span class="ka-fut">${esc(fill(T.law.keyFut, w.future.length))} · ${esc(fmtDate(w.future[0].date))}</span>` : esc(T.law.keyNoFut)}</div></a>`;
+  }).join('');
+}
+
 function filterDu() {
   const q = $('#q').value.trim().toLowerCase();
   const low = $('#low').checked;
   let shown = 0;
   document.querySelectorAll('#du-list > .row').forEach(r => {
-    const ok = (!q || r.textContent.toLowerCase().includes(q)) &&
-               (low || r.dataset.p !== 'niski' || duCat) &&
-               (!duCat || (r.dataset.cats || '').includes(' ' + duCat + ' '));
+    const ok = (!q || r.textContent.toLowerCase().includes(q)) && (low || r.dataset.p !== 'niski' || lawCat);
     r.hidden = !ok;
     if (ok) shown++;
   });
-  document.querySelectorAll('#du-cats .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === duCat)));
   const none = $('#du-none');
   if (none) none.hidden = shown > 0;
 }
@@ -2637,44 +2877,84 @@ function railEvents() {
 
 /* ============ ZAKŁADKI ============ */
 function currentTab() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = decodeURIComponent(location.hash.slice(1));
+  if (LEGACY_TABS[h]) {   // stary adres (np. #kalendarz) → nowy dział (#prawo/kalendarz)
+    h = LEGACY_TABS[h];
+    try { history.replaceState(null, '', '#' + h); } catch (e) { /* ignoruj */ }
+  }
   return TABS.includes(h) ? h : TABS[0];
 }
+const inGroup = (g, t) => t === g || t.startsWith(g + '/');
+// przewiń pasek w poziomie, żeby aktywna pozycja była widoczna (telefon)
+function scrollIntoBar(a) {
+  const w = a.parentElement;
+  if (w.scrollWidth <= w.clientWidth) return;
+  if (a.offsetLeft < w.scrollLeft || a.offsetLeft + a.offsetWidth > w.scrollLeft + w.clientWidth) w.scrollLeft = Math.max(0, a.offsetLeft - 16);
+}
+// zdjęcie w nagłówku sekcji Prawo – inne dla każdego działu
+function setLawHero(tab) {
+  const p = PHOTOS[LAW_PHOTO[tab] || 'sejm'];
+  const fig = $('#law-hero'), img = fig.querySelector('img');
+  if (img.dataset.src !== p.src) {
+    img.hidden = false;
+    img.dataset.src = p.src;
+    img.srcset = photoSrcset(p.src);
+    img.sizes = '(max-width: 1100px) 100vw, 1000px';
+    img.src = p.src;
+    img.style.objectPosition = p.pos;
+  }
+  img.alt = p.alt[lang] || p.alt.pl;
+  const lic = lang === 'en' && p.licEn ? p.licEn : p.lic;
+  fig.querySelector('figcaption').innerHTML = `${esc(T.photo)} <a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.author)}</a> · ` +
+    `${p.licUrl ? `<a href="${esc(p.licUrl)}" target="_blank" rel="noopener license">${esc(lic)}</a>` : esc(lic)} · Wikimedia Commons`;
+}
+let prevTab = null;
 function showTab(fromClick) {
   const tab = currentTab();
   document.querySelectorAll('[data-tab]').forEach(s => { s.hidden = s.dataset.tab !== tab; });
-  document.body.dataset.view = tab;   // CSS: kolumna „Na skróty” na telefonie tylko w Nowościach
+  document.querySelectorAll('[data-group]').forEach(g => { g.hidden = !inGroup(g.dataset.group, tab); });
+  document.body.dataset.view = tab;   // CSS: kolumna „Na skróty” na telefonie tylko w przeglądzie Prawa
   const lsInfo = tab === 'prywatnosc' && T && document.querySelector('#s-prywatnosc [data-clear-info]');
   if (lsInfo) lsInfo.textContent = fill(T.clearCount, lsKeys().length);   // aktualna liczba wpisów w pamięci przeglądarki
-  document.querySelectorAll('nav.tabs a').forEach(a => {
-    const on = a.getAttribute('href') === '#' + tab;
-    if (on) {
+  // menu główne: „Prawo” świeci się we wszystkich działach; podmenu i kafelki działów – tylko dokładny adres
+  document.querySelectorAll('nav.tabs a, #law-tabs a').forEach(a => {
+    const h = a.getAttribute('href').slice(1);
+    const main = a.classList.contains('nav-main');
+    if (main ? inGroup(h, tab) : h === tab) {
       a.setAttribute('aria-current', 'page');
-      const w = a.parentElement;   // przewiń pasek w poziomie, żeby aktywna zakładka była widoczna (telefon)
-      if (a.offsetLeft < w.scrollLeft || a.offsetLeft + a.offsetWidth > w.scrollLeft + w.clientWidth) w.scrollLeft = Math.max(0, a.offsetLeft - 16);
+      if (main || a.closest('#law-tabs')) scrollIntoBar(a);
     } else a.removeAttribute('aria-current');
   });
+  if (inGroup('prawo', tab)) setLawHero(tab);
   if (fromClick) {
-    const top = $('.tb').offsetHeight;   // wróć do początku treści, jeśli strona była przewinięta niżej
+    // przy zmianie działu w Prawie zostań przy kafelkach działów; przy innej zakładce wróć na początek treści
+    const lawSwitch = prevTab && inGroup('prawo', prevTab) && inGroup('prawo', tab);
+    const navH = getComputedStyle($('.tabs-in')).flexDirection === 'row' ? $('nav.tabs').offsetHeight : 0;
+    const top = lawSwitch ? Math.max(0, $('#law-tabs').getBoundingClientRect().top + window.scrollY - navH - 10) : $('.tb').offsetHeight;
     if (window.scrollY > top) window.scrollTo(0, top);
     const sec = document.querySelector(`[data-tab="${tab}"]`);
     if (sec && MOTION) { sec.classList.remove('enter'); void sec.offsetWidth; sec.classList.add('enter'); }   // płynne wejście zakładki
   }
+  prevTab = tab;
 }
 
 /* ============ START ============ */
 window.addEventListener('hashchange', () => showTab(true));
 showTab(false);
 // pasek zakładek: pokaż zanikanie przy krawędzi, jeśli część zakładek jest poza ekranem
-const navEl = $('nav.tabs'), navIn = $('.tabs-in');
-function navFade() {
-  const over = navIn.scrollWidth - navIn.clientWidth > 2;
-  navEl.classList.toggle('fade-r', over && navIn.scrollLeft + navIn.clientWidth < navIn.scrollWidth - 2);
-  navEl.classList.toggle('fade-l', over && navIn.scrollLeft > 2);
+const navEl = $('nav.tabs'), navIn = $('.tabs-in'), lawTabs = $('#law-tabs');
+function edgeFade(el, host) {
+  const over = el.scrollWidth - el.clientWidth > 2;
+  host.classList.toggle('fade-r', over && el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+  host.classList.toggle('fade-l', over && el.scrollLeft > 2);
 }
+function navFade() { edgeFade(navIn, navEl); edgeFade(lawTabs, lawTabs); }
 navIn.addEventListener('scroll', navFade, { passive: true });
-if ('ResizeObserver' in window) { const ro = new ResizeObserver(navFade); ro.observe(navIn); navIn.querySelectorAll('a').forEach(a => ro.observe(a)); }
-else window.addEventListener('resize', navFade);
+lawTabs.addEventListener('scroll', navFade, { passive: true });
+if ('ResizeObserver' in window) {
+  const ro = new ResizeObserver(navFade);
+  [navIn, lawTabs, ...navIn.querySelectorAll('a'), ...lawTabs.querySelectorAll('a')].forEach(el => ro.observe(el));
+} else window.addEventListener('resize', navFade);
 try { const w = localStorage.getItem(LS_WIN); if (w) $('#win').value = w; } catch (e) { /* ignoruj */ }
 lang = pickLang(); T = I18N[lang];
 applyStatic();
@@ -2690,7 +2970,11 @@ $('#r-hot').addEventListener('click', e => {   // gorący temat z kolumny → Sz
 });
 $('#q').addEventListener('input', filterDu);
 $('#low').addEventListener('change', filterDu);
-$('#du-cats').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; duCat = b.dataset.cat || ''; filterDu(); });
+// sekcja Prawo: wybór działu tematycznego (chipy, kafelki działów, „pokaż wszystkie”)
+$('#law-cats').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; lawCat = b.dataset.cat || ''; render(); });
+$('#dz-grid').addEventListener('click', e => { const a = e.target.closest('.dz'); if (!a) return; lawCat = a.dataset.cat || ''; render(); });
+$('.law').addEventListener('click', e => { const b = e.target.closest('[data-lawcat]'); if (!b) return; lawCat = b.dataset.lawcat; render(); });
+$('#law-hero img').addEventListener('error', e => { e.target.hidden = true; });
 $('#n-view').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; normsState.view = b.dataset.v; normsState.cat = ''; renderNorms(); });
 $('#n-cats').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; normsState.cat = b.dataset.cat || ''; renderNorms(); });
 $('#nq').addEventListener('input', () => { normsState.q = $('#nq').value; renderNorms(); });
