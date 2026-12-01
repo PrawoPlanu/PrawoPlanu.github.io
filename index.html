@@ -169,14 +169,14 @@ nav.tabs a[aria-current="page"] span{background:var(--mahogany);color:#FFFFFF}
 nav.tabs.fade-r .tabs-in{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
 nav.tabs.fade-l .tabs-in{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
 nav.tabs.fade-l.fade-r .tabs-in{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
-/* na szerokich ekranach: pionowy panel po lewej z rysunkiem kolumny */
+/* na szerokich ekranach: pionowy panel po lewej z rysunkiem z przepisów (odległość od granicy działki) */
 @media (min-width:1440px){
   nav.tabs{grid-column:1;grid-row:1;align-self:start;top:16px;margin-top:20px;border-radius:12px;box-shadow:var(--shadow);clip-path:none;max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin}
   .tabs-in{flex-direction:column;gap:3px;padding:16px 12px 14px;overflow:visible}
   .nav-lbl{display:block;color:var(--nav-mut);padding:0 10px 8px}
   nav.tabs a{padding:10px 12px;font-size:14.5px}
   nav.tabs a span{margin-left:auto}
-  .side-art{display:block;width:100%;height:auto;margin:18px 0 0;padding:14px 8px 0;border-top:1px solid rgba(255,255,255,.2);color:rgba(237,231,219,.62)}
+  .side-art{display:block;width:100%;height:auto;margin:18px 0 0;padding:14px 8px 0;border-top:1px solid rgba(255,255,255,.2);color:rgba(237,231,219,.8)}
 }
 @media (min-width:1440px) and (max-height:760px){.side-art{display:none}}
 
@@ -618,24 +618,36 @@ a.stat:hover{border-color:var(--sc);border-top-color:var(--sc)}
     <a href="#newsy" class="nav-main"><svg class="ic" aria-hidden="true"><use href="#i-quick"/></svg><b data-i18n="nav.quick"></b><span id="n-quick"></span></a>
     <a href="#wydarzenia" class="nav-main"><svg class="ic" aria-hidden="true"><use href="#i-event"/></svg><b data-i18n="nav.events"></b><span id="n-events"></span></a>
     <a href="#normy" class="nav-main"><svg class="ic" aria-hidden="true"><use href="#i-norm"/></svg><b data-i18n="nav.norms"></b><span id="n-norms"></span></a>
-    <!-- rysunek: kolumna dorycka z wymiarem i różą wiatrów (własna grafika) -->
-    <svg class="side-art" viewBox="0 0 200 232" aria-hidden="true" focusable="false">
+    <!-- rysunek z przepisów: odległość budynku od granicy działki (WT 2026) – własna grafika -->
+    <svg class="side-art" viewBox="0 0 200 244" aria-hidden="true" focusable="false">
       <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="22" cy="24" r="12"/><path d="M22 9v30M7 24h30" opacity=".5"/><path d="M22 11l4.5 13h-9z" fill="currentColor"/>
-        <path d="M44 14h128v7H44zM50 21h116v17H50zM50 38h116v9H50z"/>
-        <path d="M62 21v17M65 21v17M68 21v17M105 21v17M108 21v17M111 21v17M148 21v17M151 21v17M154 21v17"/>
-        <path d="M66 47h84v7H66zM72 54c2 6 8 9 14 9h44c6 0 12-3 14-9M84 68h48"/>
-        <path d="M86 63l-4 136M130 63l4 136"/>
-        <path d="M97 63l-1 136M108 63v136M119 63l1 136" opacity=".55"/>
-        <path d="M72 199h72v6H72zM62 205h92v7H62zM52 212h112v7H52z"/>
-        <path d="M8 219.5h184"/>
-        <path d="M180 14v205M176 18l8-8M176 223l8-8M172 14h14M168 219h18"/>
-        <path d="M12 219l5-7 5 7" />
+        <!-- granica działki -->
+        <rect x="14" y="20" width="172" height="156" stroke-dasharray="9 3 2 3" stroke-linecap="butt"/>
+        <!-- ściany budynku: lewa z oknami, prawa pełna -->
+        <path d="M56 122V132H154V64H56V74M56 88V108" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <path d="M54.6 74v14M57.4 74v14M54.6 108v14M57.4 108v14" stroke-width=".8"/>
+        <!-- wymiary: 4 m od ściany z oknami, 3 m od ściany bez otworów -->
+        <path d="M14 98H54M156 98H186"/>
+        <path d="M11 101l6-6M51 101l6-6M153 101l6-6M183 101l6-6"/>
+        <!-- róża wiatrów i drzewa -->
+        <circle cx="170" cy="42" r="8"/><path d="M170 32v20M160 42h20" opacity=".5"/><path d="M170 35l3.6 9.5h-7.2z" fill="currentColor"/>
+        <circle cx="32" cy="156" r="9" opacity=".6"/><circle cx="52" cy="163" r="6" opacity=".6"/><circle cx="140" cy="158" r="7" opacity=".6"/>
+        <!-- legenda -->
+        <path d="M14 192H40" stroke-dasharray="9 3 2 3" stroke-linecap="butt"/>
+        <path d="M14 206H20M34 206H40M14 220H40" stroke-width="4" stroke-linecap="butt"/>
+        <path d="M20 204.6H34M20 207.4H34" stroke-width=".8"/>
+        <path d="M14 229H186" opacity=".4"/>
       </g>
       <g fill="currentColor" font-family="IBM Plex Mono, Consolas, monospace" font-size="9">
-        <text x="16" y="229">±0,00</text>
-        <text x="190" y="118" transform="rotate(-90 190 118)" text-anchor="middle">7 200</text>
-        <text x="22" y="49" text-anchor="middle" font-size="8">N</text>
+        <text x="100" y="11" text-anchor="middle" letter-spacing=".2" font-weight="500" data-i18n="art.title"></text>
+        <text x="34" y="93" text-anchor="middle" font-size="11" font-weight="500">4 m</text>
+        <text x="171" y="93" text-anchor="middle" font-size="11" font-weight="500">3 m</text>
+        <text x="105" y="101" text-anchor="middle" font-size="8.5" opacity=".8">±0,00</text>
+        <text x="170" y="30" text-anchor="middle" font-size="7">N</text>
+        <text x="48" y="195" data-i18n="art.boundary"></text>
+        <text x="48" y="209" data-i18n="art.win"></text>
+        <text x="48" y="223" data-i18n="art.wall"></text>
+        <text x="14" y="241" font-size="8" opacity=".85">WT 2026 · Dz.U. 2026 poz. 1579</text>
       </g>
     </svg>
   </div>
@@ -904,7 +916,7 @@ const CONFIG = {
   ],
   watched: [
     { eli: 'DU/1994/414',  cat: 'budowlane',  pl: 'Prawo budowlane', en: 'Construction Law' },
-    { eli: 'DU/2002/690',  cat: 'budowlane',  pl: 'Warunki techniczne (WT 2002)', en: 'Technical Conditions for Buildings (WT 2002)' },
+    { eli: 'DU/2026/1579', cat: 'budowlane',  pl: 'Warunki techniczne (WT 2026)', en: 'Technical Conditions for Buildings (WT 2026)' },
     { eli: 'DU/2020/1609', cat: 'budowlane',  pl: 'Rozporządzenie o zakresie i formie projektu budowlanego', en: 'Regulation on the scope and form of building designs' },
     { eli: 'DU/2003/717',  cat: 'planowanie', pl: 'Ustawa o planowaniu i zagospodarowaniu przestrzennym', en: 'Spatial Planning and Development Act' },
     { eli: 'DU/2003/1568', cat: 'zabytki',    pl: 'Ustawa o ochronie zabytków', en: 'Monument Protection Act' },
@@ -933,11 +945,11 @@ const CONFIG = {
       pl: 'EPBD: wszystkie nowe budynki zeroemisyjne', en: 'EPBD: all new buildings must be zero-emission' }
   ],
   links: [
-    { url: 'https://legislacja.gov.pl/', pl: ['RCL – projekty rozporządzeń', 'Prawo w przygotowaniu, m.in. nowe Warunki Techniczne.'], en: ['RCL – draft regulations', 'Upcoming law, including the new Technical Conditions (WT).'] },
+    { url: 'https://legislacja.gov.pl/', pl: ['RCL – projekty rozporządzeń', 'Prawo w przygotowaniu: projekty ustaw i rozporządzeń.'], en: ['RCL – draft regulations', 'Upcoming law: draft acts and regulations.'] },
     { url: 'https://dziennikustaw.gov.pl/', pl: ['Dziennik Ustaw – oficjalna strona', 'Akty tak, jak zostały ogłoszone. Otwiera się szybko.'], en: ['Journal of Laws – official site', 'Acts as published. Opens quickly.'] },
     { url: 'https://isap.sejm.gov.pl/', pl: ['ISAP – teksty ujednolicone', 'Teksty jednolite, ujednolicone i historia zmian. Ładuje się wolniej.'], en: ['ISAP – consolidated texts', 'Consolidated texts and change history. Loads slowly.'] },
     { url: 'https://www.gunb.gov.pl/', pl: ['GUNB', 'Komunikaty nadzoru budowlanego, e-Budownictwo, c-KOB.'], en: ['GUNB – Building Control Office', 'Announcements, e-Budownictwo, digital building logbook (c-KOB).'] },
-    { url: 'https://www.gov.pl/web/rozwoj-technologia', pl: ['Ministerstwo Rozwoju i Technologii', 'Konsultacje WT i EPBD. Część rozporządzeń budowlanych w 2026 r. wydaje Minister Finansów i Gospodarki.'], en: ['Ministry of Development and Technology', 'Consultations on WT and EPBD. Some 2026 building regulations are issued by the Minister of Finance and Economy.'] },
+    { url: 'https://www.gov.pl/web/rozwoj-technologia', pl: ['Ministerstwo Rozwoju i Technologii', 'Konsultacje EPBD i przepisów budowlanych. Część rozporządzeń budowlanych w 2026 r., m.in. nowe WT, wydaje Minister Finansów i Gospodarki.'], en: ['Ministry of Development and Technology', 'Consultations on EPBD and building rules. Some 2026 building regulations, including the new WT, are issued by the Minister of Finance and Economy.'] },
     { url: 'https://www.izbaarchitektow.pl/', pl: ['Izba Architektów RP', 'Stanowiska izby, szkolenia, doskonalenie zawodowe.'], en: ['Chamber of Architects of Poland', 'Official positions, training, professional development.'] },
     { url: 'https://www.sarp.org.pl/', pl: ['SARP', 'Konkursy architektoniczne i wydarzenia.'], en: ['SARP – Association of Polish Architects', 'Architectural competitions and events.'] },
     { url: 'https://www.pkn.pl/', pl: ['PKN – Polski Komitet Normalizacyjny', 'Nowe i wycofane Polskie Normy, Eurokody.'], en: ['PKN – Polish Committee for Standardization', 'New and withdrawn Polish Standards, Eurocodes.'] },
@@ -1648,7 +1660,7 @@ const I18N = {
     watchSub: 'Najważniejsze akty dla architekta. Strona sprawdza ich nowelizacje, akty wykonawcze, teksty jednolite i uchylenia.',
     watchFail: 'Nie udało się pobrać danych tego aktu.',
     sejmTitle: 'Projekty ustaw w Sejmie',
-    sejmSub: 'Prawo w przygotowaniu{term}. Projekty rozporządzeń (np. nowe Warunki Techniczne) publikuje RCL – link w sekcji Źródła.',
+    sejmSub: 'Prawo w przygotowaniu{term}. Projekty rozporządzeń publikuje RCL – link w sekcji Źródła.',
     sejmTerm: ', Sejm {n}. kadencji', sejmEmpty: 'Brak projektów w toku pasujących do filtrów.', sejmDone: 'Zakończone w ostatnim roku',
     duTitle: 'Dziennik Ustaw – ostatnie 12 miesięcy',
     duSub: 'Akty pasujące do słów kluczowych budownictwa, planowania, zabytków, ppoż. i charakterystyki energetycznej.',
@@ -1660,6 +1672,7 @@ const I18N = {
     footAuthor: `Pomysł, koncepcja, projekt i wykonanie: ${SITE.author}. Wszelkie prawa zastrzeżone.`,
     privTitle: 'Polityka prywatności', legalTitle: 'Nota prawna', licTitle: 'Prawa autorskie i licencje',
     themeLbl: 'Motyw strony', themeLight: 'Jasny', themeDark: 'Ciemny',
+    art: { title: 'ODLEGŁOŚĆ OD GRANICY DZIAŁKI', boundary: 'granica działki', win: 'okno lub drzwi', wall: 'ściana bez otworów' },
     navLbl: 'Sekcje', railLbl: 'Na skróty', railCal: 'Najbliższe terminy', railHot: 'Gorące tematy', railLatest: 'Najnowsze newsy', railEvents: 'Najbliższe wydarzenia',
     railCalMore: 'Cały kalendarz', railNewsMore: 'Wszystkie szybkie newsy', railEvMore: 'Wszystkie wydarzenia',
     railHotHint: 'Kliknij temat, żeby zobaczyć artykuły. Liczba = redakcje, które o nim piszą.', railOutlets: 'redakcje: {n}',
@@ -1757,7 +1770,7 @@ const I18N = {
     watchSub: 'The key acts for architects. The page checks their amendments, implementing acts, consolidated texts and repeals.',
     watchFail: 'Could not fetch this act.',
     sejmTitle: 'Bills in the Sejm',
-    sejmSub: 'Law in the making{term}. Draft regulations (e.g. the new Technical Conditions) are published by RCL – see Sources.',
+    sejmSub: 'Law in the making{term}. Draft regulations are published by RCL – see Sources.',
     sejmTerm: ', {n}th term of the Sejm', sejmEmpty: 'No bills in progress match the filters.', sejmDone: 'Closed in the last year',
     duTitle: 'Journal of Laws – last 12 months',
     duSub: 'Acts matching keywords for construction, planning, monuments, fire safety and energy performance. Act titles are shown in Polish, as published.',
@@ -1769,6 +1782,7 @@ const I18N = {
     footAuthor: `Idea, concept, design and development: ${SITE.author}. All rights reserved.`,
     privTitle: 'Privacy policy', legalTitle: 'Legal notice', licTitle: 'Copyright & licences',
     themeLbl: 'Page theme', themeLight: 'Light', themeDark: 'Dark',
+    art: { title: 'DISTANCE FROM PLOT BOUNDARY', boundary: 'plot boundary', win: 'window or door', wall: 'blank wall' },
     navLbl: 'Sections', railLbl: 'At a glance', railCal: 'Upcoming dates', railHot: 'Hot topics', railLatest: 'Latest news', railEvents: 'Upcoming events',
     railCalMore: 'Full calendar', railNewsMore: 'All quick news', railEvMore: 'All events',
     railHotHint: 'Click a topic to see the articles. Number = newsrooms covering it.', railOutlets: 'newsrooms: {n}',
@@ -1889,8 +1903,11 @@ const CATS = [
   { id: 'budowlane',      re: /Prawo budowlane|budowl|budynk|budow|obiekt\p{L}* budowlan/iu, kw: ['budowlane prawo', 'budownictwo', 'roboty budowlane', 'nadzór techniczno-budowlany'] }
 ];
 const CAT_ORDER = ['budowlane', 'planowanie', 'zabytki', 'ppoz', 'dostepnosc', 'energia', 'mieszkalnictwo', 'wyroby', 'zawod', 'zamowienia', 'inne'];
+// Warunki techniczne (i ich zmiany) zawsze najpierw w dziale budowlanym – tytuł WT 2026 zawiera też „budynków mieszkalnych”.
+const WT_RE = /warunk\p{L}* techniczn\p{L}*,? jakim powinny odpowiadać budynki/iu;
 function categorize(text, keywords) {
-  const out = CATS.filter(c => c.re.test(text || '') || (keywords || []).some(k => c.kw.includes(k))).map(c => c.id);
+  let out = CATS.filter(c => c.re.test(text || '') || (keywords || []).some(k => c.kw.includes(k))).map(c => c.id);
+  if (WT_RE.test(text || '')) out = ['budowlane', ...out.filter(c => c !== 'budowlane')];
   return out.length ? out : ['inne'];
 }
 const tagCat = id => id ? `<span class="tag cat c-${esc(id)}">${esc((T.cats && T.cats[id]) || id)}</span>` : '';
