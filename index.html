@@ -20,18 +20,18 @@ try { var m = localStorage.getItem('prawo-planu:motyw'); if (m !== 'dark' && m !
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/IBMPlexMono-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/IBMPlexMono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* Paleta: Moss #6A6A53 · Olive #9B9879 · Mahogany #4D342D · Egg Shell #EDE7DB · Linen #DDCCB7
-   Jeden jasny motyw (świadomie bez trybu ciemnego).
+   Motyw jasny i ciemny; nagłówek, pasek zakładek i tło strony mają wyraźnie różne jasności.
    Układ: nagłówek = tabliczka rysunkowa na oliwkowym tle z siatką; niżej arkusze; wiersz = data | treść | strona */
 :root{
   --moss:#6A6A53; --olive:#9B9879; --mahogany:#4D342D; --eggshell:#EDE7DB; --linen:#DDCCB7;
-  --paper:#EAE3D5; --sheet:#FFFDF9; --sheet-h:#F4EEE3; --ink:#3B2823; --mut:#5B5B45; --line:#E3D6C4; --line-strong:#B5A388;
+  --paper:#E4DBC9; --sheet:#FFFDF9; --sheet-h:#F4EEE3; --ink:#3B2823; --mut:#5B5B45; --line:#D9C8B0; --line-strong:#A38F72;
   --acc:#55553F; --acc-soft:#EEE7DA;
-  --head-bg:#858263; --head-ink:#FFFFFF; --head-mut:rgba(255,255,255,.92); --head-line:rgba(255,255,255,.5); --head-grid:rgba(255,255,255,.08);
-  --nav-bg:#6A6A53; --nav-ink:#FFFFFF; --nav-mut:rgba(255,255,255,.72); --nav-act-bg:#EDE7DB; --nav-act-ink:#4D342D;
+  --head-bg:#75724E; --head-ink:#FFFFFF; --head-mut:rgba(255,255,255,.96); --head-line:rgba(255,255,255,.5); --head-grid:rgba(255,255,255,.08);
+  --nav-bg:#4F4F3D; --nav-ink:#FFFFFF; --nav-mut:rgba(255,255,255,.72); --nav-act-bg:#EDE7DB; --nav-act-ink:#4D342D;
   --btn-bg:#4D342D; --btn-ink:#FFFFFF;
   --hi:#9A3524; --hi-soft:#F7E0D7; --mid:#765610; --mid-soft:#F4E8C8; --ok:#465628; --ok-soft:#E4E9D2; --lo:#665F52; --lo-soft:#EDE7DC;
   --new:#4D342D; --new-ink:#FFFFFF; --kind-bg:#E7DAC8; --kind-ink:#4D342D;
-  --shadow:0 1px 0 rgba(77,52,45,.05),0 12px 26px -16px rgba(59,40,35,.38);
+  --shadow:0 1px 0 rgba(77,52,45,.07),0 12px 26px -14px rgba(59,40,35,.46);
   --maxw:1120px;
   /* role kolorów (różne w jasnym i ciemnym motywie) */
   --accent:#4D342D;   /* tekst i obramowania akcentu */
@@ -59,12 +59,12 @@ a:hover{text-decoration-thickness:2px}
 /* ===== CIEMNY MOTYW: ciepły grafit + jaśniejsze odcienie palety (Linen, Olive, Mahogany) ===== */
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --paper:#1C1916; --sheet:#26221E; --sheet-h:#2F2A25; --ink:#EDE7DB; --mut:#B5B09C; --line:#3C362F; --line-strong:#6E6656;
+  --paper:#161310; --sheet:#29241F; --sheet-h:#322C26; --ink:#EDE7DB; --mut:#B5B09C; --line:#473F36; --line-strong:#7A715F;
   --acc:#D3CFAD; --acc-soft:#36302A; --linen:#453C33;
   --accent:#E8C6B0; --fill:#9A5F4B;
   --field:#2F2A25; --field-2:#37312A; --field-line:#5A4F43; --rail-bg:#3A342D; --dim-bg:#2A2622; --dim-line:#4E463C;
   --ok-bg:#2E3922; --ok-text:#DDE9C2; --bad-bg:#46261F; --bad-text:#F7D2C6; --tab-ic:#CFCBA9;
-  --head-bg:#4A4937; --head-grid:rgba(255,255,255,.06); --nav-bg:#3B3B2D; --nav-act-bg:#EDE7DB; --nav-act-ink:#4D342D;
+  --head-bg:#5A583F; --head-grid:rgba(255,255,255,.06); --nav-bg:#33332A; --nav-act-bg:#EDE7DB; --nav-act-ink:#4D342D;
   --btn-bg:#9A5F4B;
   --hi:#F2A38F; --hi-soft:#45251F; --mid:#E8C976; --mid-soft:#3D3219; --ok:#B9CD88; --ok-soft:#2D3720; --lo:#CBC4B4; --lo-soft:#36312A;
   --new:#E8C6B0; --new-ink:#1F1A16; --kind-bg:#41392F; --kind-ink:#EBDCC9;
@@ -101,7 +101,7 @@ html.theme-anim,html.theme-anim *{transition:background-color .35s ease,color .3
 
 /* tabliczka rysunkowa */
 .tb{position:relative;overflow:hidden;background-color:var(--head-bg);color:var(--head-ink);background-image:linear-gradient(var(--head-grid) 1px,transparent 1px),linear-gradient(90deg,var(--head-grid) 1px,transparent 1px);background-size:16px 16px;padding-block:calc(env(safe-area-inset-top,0px) + 30px) calc(18px + var(--sky-h))}
-.tb{--sky-h:max(64px,4.4vw)}
+.tb{--sky-h:max(64px,4.4vw);border-bottom:6px solid var(--btn-bg)}
 .tb>.wrap{position:relative;z-index:1}
 /* rysunek ulicy (elewacja) u dołu nagłówka – własna grafika liniowa */
 .tb-sky{position:absolute;left:0;bottom:0;width:100%;height:var(--sky-h);color:rgba(255,255,255,.5);pointer-events:none}
