@@ -384,6 +384,8 @@ body[data-view="prawo"] .rail .c-cal,body[data-view="prawo/kalendarz"] .rail .c-
 .foot-legal{margin-top:14px!important;padding-top:12px;border-top:1px solid var(--line);color:var(--ink)}
 .foot-legal a{color:var(--ink);text-underline-offset:2px}
 .foot-legal a:hover{color:var(--acc)}
+.foot-ai{display:inline-block;margin:4px 0 2px;color:var(--mut)}
+.foot-ai a{color:var(--ink);font-weight:600}
 .doc-body{padding-top:6px;padding-bottom:22px;font-size:14.5px}
 .doc-body h3{font:600 18px/1.3 var(--f-display);margin:22px 0 6px;letter-spacing:-.01em}
 .doc-body h3:first-child{margin-top:12px}
@@ -1414,7 +1416,7 @@ const PHOTOS = {
 const SITE = {
   author: 'Jakub Ruta', authorGen: 'Jakuba Ruty', year: 2026,
   repo: 'https://github.com/PrawoPlanu/PrawoPlanu.github.io',
-  updated: { pl: '1 grudnia 2026', en: '1 December 2026' }
+  updated: { pl: '6 grudnia 2026', en: '6 December 2026' }
 };
 const xa = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 function lsKeys() {
@@ -1427,7 +1429,7 @@ const DOCS = {
     prywatnosc: () => `
 <div class="doc-box"><b>W skrócie:</b> autor strony nie zbiera Twoich danych osobowych. Nie ma tu cookies, kont, formularzy, reklam ani statystyk odwiedzin. Kilka ustawień zostaje tylko w Twojej przeglądarce i możesz je usunąć jednym przyciskiem.</div>
 <h3>1. Kto prowadzi stronę</h3>
-<p>Serwis „Prawo planu” (prawoplanu.github.io) stworzył i prowadzi ${esc(SITE.author)} jako niekomercyjny projekt prywatny. Kontakt w sprawach strony: zgłoszenie (Issue) w ${xa(SITE.repo + '/issues', 'repozytorium strony na GitHubie')}. Wymaga to konta w serwisie GitHub.</p>
+<p>Serwis „Prawo planu” (prawoplanu.pl) stworzył i prowadzi ${esc(SITE.author)} jako niekomercyjny projekt prywatny. Kontakt w sprawach strony: zgłoszenie (Issue) w ${xa(SITE.repo + '/issues', 'repozytorium strony na GitHubie')}. Wymaga to konta w serwisie GitHub.</p>
 <h3>2. Jakie dane zbiera autor</h3>
 <p>Żadnych. Na stronie nie ma formularzy, kont użytkowników, newslettera, komentarzy, reklam, narzędzi analitycznych (np. Google Analytics), pikseli śledzących ani wtyczek serwisów społecznościowych. Autor nie widzi, kto odwiedza stronę, i nie ma dostępu do statystyk odwiedzin.</p>
 <h3>3. Cookies i pamięć przeglądarki</h3>
@@ -1440,7 +1442,7 @@ const DOCS = {
 <p>Te dane są potrzebne wyłącznie do działania funkcji, z których korzystasz, dlatego strona nie prosi o zgodę na ich zapis. Możesz je w każdej chwili usunąć tutaj albo w ustawieniach przeglądarki.</p>
 <p class="doc-clear"><button class="btn-ghost" type="button" data-clear>Usuń dane strony z tej przeglądarki</button> <span class="mut" data-clear-info>${esc(fill(T.clearCount, lsKeys().length))}</span></p>
 <h3>4. Hosting – GitHub Pages</h3>
-<p>Strona działa w serwisie GitHub Pages, który prowadzi GitHub, Inc. (USA, spółka grupy Microsoft). Jak każdy serwer WWW, GitHub przy wyświetlaniu strony przetwarza adres IP odwiedzającego i podstawowe dane techniczne (np. typ przeglądarki). Według GitHuba adresy IP odwiedzających strony Pages są zapisywane w celach bezpieczeństwa. Robi to GitHub na własnych zasadach, a autor strony nie ma do tych danych dostępu. Szczegóły: ${xa('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub General Privacy Statement')}.</p>
+<p>Strona działa pod adresem prawoplanu.pl w serwisie GitHub Pages, który prowadzi GitHub, Inc. (USA, spółka grupy Microsoft). Domena jest zarejestrowana w OVH, a jej serwery DNS tylko wskazują przeglądarce serwery GitHuba. Jak każdy serwer WWW, GitHub przy wyświetlaniu strony przetwarza adres IP odwiedzającego i podstawowe dane techniczne (np. typ przeglądarki). Według GitHuba adresy IP odwiedzających strony Pages są zapisywane w celach bezpieczeństwa. Robi to GitHub na własnych zasadach, a autor strony nie ma do tych danych dostępu. Szczegóły: ${xa('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub General Privacy Statement')}.</p>
 <h3>5. Połączenia z innymi serwerami</h3>
 <p>Żeby pokazać aktualne dane, Twoja przeglądarka łączy się bezpośrednio z dwoma serwisami. Każdy z nich, jak każdy serwer w internecie, otrzymuje Twój adres IP i dane techniczne przeglądarki:</p>
 <ul>
@@ -1491,7 +1493,7 @@ const DOCS = {
     prywatnosc: () => `
 <div class="doc-box"><b>In short:</b> the author of this site does not collect your personal data. There are no cookies, accounts, forms, ads or visitor statistics. A few settings stay in your browser only, and you can delete them with one button.</div>
 <h3>1. Who runs this site</h3>
-<p>“Law Plan” (Prawo planu, prawoplanu.github.io) was created and is run by ${esc(SITE.author)} as a private, non-commercial project. To get in touch, open an issue in the ${xa(SITE.repo + '/issues', 'site’s GitHub repository')} (a GitHub account is required).</p>
+<p>“Law Plan” (Prawo planu, prawoplanu.pl) was created and is run by ${esc(SITE.author)} as a private, non-commercial project. To get in touch, open an issue in the ${xa(SITE.repo + '/issues', 'site’s GitHub repository')} (a GitHub account is required).</p>
 <h3>2. What data the author collects</h3>
 <p>None. There are no forms, user accounts, newsletters, comments, ads, analytics tools (such as Google Analytics), tracking pixels or social media plugins. The author cannot see who visits the site and has no access to visitor statistics.</p>
 <h3>3. Cookies and browser storage</h3>
@@ -1504,7 +1506,7 @@ const DOCS = {
 <p>This data is needed only for the features you use, so the site does not ask for consent to store it. You can delete it at any time here or in your browser settings.</p>
 <p class="doc-clear"><button class="btn-ghost" type="button" data-clear>Delete this site’s data from this browser</button> <span class="mut" data-clear-info>${esc(fill(T.clearCount, lsKeys().length))}</span></p>
 <h3>4. Hosting – GitHub Pages</h3>
-<p>The site is hosted on GitHub Pages, run by GitHub, Inc. (USA, part of Microsoft). Like any web server, GitHub processes visitors’ IP addresses and basic technical data (such as browser type) when serving the page. According to GitHub, IP addresses of visitors to Pages sites are logged for security purposes. GitHub does this under its own terms, and the author has no access to this data. Details: ${xa('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub General Privacy Statement')}.</p>
+<p>The site is served at prawoplanu.pl from GitHub Pages, run by GitHub, Inc. (USA, part of Microsoft). The domain is registered with OVH, whose DNS servers only point browsers to GitHub’s servers. Like any web server, GitHub processes visitors’ IP addresses and basic technical data (such as browser type) when serving the page. According to GitHub, IP addresses of visitors to Pages sites are logged for security purposes. GitHub does this under its own terms, and the author has no access to this data. Details: ${xa('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub General Privacy Statement')}.</p>
 <h3>5. Connections to other servers</h3>
 <p>To show up-to-date data, your browser connects directly to two services. Like any server on the internet, each of them receives your IP address and browser details:</p>
 <ul>
@@ -1567,6 +1569,7 @@ function renderDocs() {
     if (upd) upd.textContent = `${T.docUpd} ${SITE.updated[lang] || SITE.updated.pl}`;
   });
   $('#foot-legal').innerHTML = `<b>© ${SITE.year} ${esc(SITE.author)}.</b> ${esc(T.footAuthor)}<br>` +
+    `<span class="foot-ai">${esc(T.footAi).replace('{claude}', xa('https://www.anthropic.com/claude', 'Claude'))}</span><br>` +
     [['prywatnosc', T.privTitle], ['nota-prawna', T.legalTitle], ['licencje', T.licTitle]].map(([h, t]) => `<a href="#${h}">${esc(t)}</a>`).join(' · ') +
     ` · ${xa(SITE.repo, 'GitHub')}`;
 }
@@ -1670,6 +1673,7 @@ const I18N = {
     footer1: 'Dane pobierane w Twojej przeglądarce z otwartego API Sejmu RP (ELI, procesy legislacyjne) przy każdym otwarciu strony. „Nowe od poprzedniej wizyty” zapamiętuje tylko ta przeglądarka.',
     footer2: 'Strona ma charakter informacyjny i nie jest poradą prawną. Przed zastosowaniem przepisu sprawdź tekst aktu w ISAP.',
     footAuthor: `Pomysł, koncepcja, projekt i wykonanie: ${SITE.author}. Wszelkie prawa zastrzeżone.`,
+    footAi: 'Strona powstała z pomocą {claude} – asystenta AI firmy Anthropic.',
     privTitle: 'Polityka prywatności', legalTitle: 'Nota prawna', licTitle: 'Prawa autorskie i licencje',
     themeLbl: 'Motyw strony', themeLight: 'Jasny', themeDark: 'Ciemny',
     art: { title: 'ODLEGŁOŚĆ OD GRANICY DZIAŁKI', boundary: 'granica działki', win: 'okno lub drzwi', wall: 'ściana bez otworów' },
@@ -1780,6 +1784,7 @@ const I18N = {
     footer1: 'Data is fetched in your browser from the open API of the Polish Sejm (ELI, legislative processes) each time you open the page. “New since your previous visit” is remembered by this browser only. Legal act titles are in Polish.',
     footer2: 'For information only, not legal advice. Check the act’s text in ISAP before relying on it.',
     footAuthor: `Idea, concept, design and development: ${SITE.author}. All rights reserved.`,
+    footAi: 'Built with the help of {claude}, an AI assistant by Anthropic.',
     privTitle: 'Privacy policy', legalTitle: 'Legal notice', licTitle: 'Copyright & licences',
     themeLbl: 'Page theme', themeLight: 'Light', themeDark: 'Dark',
     art: { title: 'DISTANCE FROM PLOT BOUNDARY', boundary: 'plot boundary', win: 'window or door', wall: 'blank wall' },
