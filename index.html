@@ -383,10 +383,7 @@ body[data-view="prawo"] .rail .c-cal,body[data-view="prawo/kalendarz"] .rail .c-
 /* stopka i dokumenty prawne */
 .foot-legal{margin-top:14px!important;padding-top:12px;border-top:1px solid var(--line);color:var(--ink)}
 .foot-legal a{color:var(--ink);text-underline-offset:2px}
-.foot-legal a:hover{color:var(--acc)}
-.foot-ai{display:inline-block;margin:4px 0 2px;color:var(--mut)}
-.foot-ai a{color:var(--ink);font-weight:600}
-.doc-body{padding-top:6px;padding-bottom:22px;font-size:14.5px}
+.foot-legal a:hover{color:var(--acc)}.doc-body{padding-top:6px;padding-bottom:22px;font-size:14.5px}
 .doc-body h3{font:600 18px/1.3 var(--f-display);margin:22px 0 6px;letter-spacing:-.01em}
 .doc-body h3:first-child{margin-top:12px}
 .doc-body p,.doc-body li{max-width:78ch}
@@ -1568,9 +1565,7 @@ function renderDocs() {
     const upd = document.querySelector(`#s-${id} .doc-upd`);
     if (upd) upd.textContent = `${T.docUpd} ${SITE.updated[lang] || SITE.updated.pl}`;
   });
-  $('#foot-legal').innerHTML = `<b>© ${SITE.year} ${esc(SITE.author)}.</b> ${esc(T.footAuthor)}<br>` +
-    `<span class="foot-ai">${esc(T.footAi).replace('{claude}', xa('https://www.anthropic.com/claude', 'Claude'))}</span><br>` +
-    [['prywatnosc', T.privTitle], ['nota-prawna', T.legalTitle], ['licencje', T.licTitle]].map(([h, t]) => `<a href="#${h}">${esc(t)}</a>`).join(' · ') +
+  $('#foot-legal').innerHTML = `<b>© ${SITE.year} ${esc(SITE.author)}.</b> ${esc(T.footAuthor)}<br>` +    [['prywatnosc', T.privTitle], ['nota-prawna', T.legalTitle], ['licencje', T.licTitle]].map(([h, t]) => `<a href="#${h}">${esc(t)}</a>`).join(' · ') +
     ` · ${xa(SITE.repo, 'GitHub')}`;
 }
 function clearSiteData(btn) {
@@ -1672,9 +1667,7 @@ const I18N = {
     linksTitle: 'Źródła do ręcznego przeglądu', linksSub: 'Te serwisy nie udostępniają danych automatom. Warto zajrzeć raz w tygodniu.',
     footer1: 'Dane pobierane w Twojej przeglądarce z otwartego API Sejmu RP (ELI, procesy legislacyjne) przy każdym otwarciu strony. „Nowe od poprzedniej wizyty” zapamiętuje tylko ta przeglądarka.',
     footer2: 'Strona ma charakter informacyjny i nie jest poradą prawną. Przed zastosowaniem przepisu sprawdź tekst aktu w ISAP.',
-    footAuthor: `Pomysł, koncepcja, projekt i wykonanie: ${SITE.author}. Wszelkie prawa zastrzeżone.`,
-    footAi: 'Strona powstała z pomocą {claude} – asystenta AI firmy Anthropic.',
-    privTitle: 'Polityka prywatności', legalTitle: 'Nota prawna', licTitle: 'Prawa autorskie i licencje',
+    footAuthor: `Pomysł, koncepcja, projekt i wykonanie: ${SITE.author}. Wszelkie prawa zastrzeżone.`,    privTitle: 'Polityka prywatności', legalTitle: 'Nota prawna', licTitle: 'Prawa autorskie i licencje',
     themeLbl: 'Motyw strony', themeLight: 'Jasny', themeDark: 'Ciemny',
     art: { title: 'ODLEGŁOŚĆ OD GRANICY DZIAŁKI', boundary: 'granica działki', win: 'okno lub drzwi', wall: 'ściana bez otworów' },
     navLbl: 'Sekcje', railLbl: 'Na skróty', railCal: 'Najbliższe terminy', railHot: 'Gorące tematy', railLatest: 'Najnowsze newsy', railEvents: 'Najbliższe wydarzenia',
@@ -1783,9 +1776,7 @@ const I18N = {
     linksTitle: 'Sources to check by hand', linksSub: 'These services do not offer data to automated tools. Worth a look once a week.',
     footer1: 'Data is fetched in your browser from the open API of the Polish Sejm (ELI, legislative processes) each time you open the page. “New since your previous visit” is remembered by this browser only. Legal act titles are in Polish.',
     footer2: 'For information only, not legal advice. Check the act’s text in ISAP before relying on it.',
-    footAuthor: `Idea, concept, design and development: ${SITE.author}. All rights reserved.`,
-    footAi: 'Built with the help of {claude}, an AI assistant by Anthropic.',
-    privTitle: 'Privacy policy', legalTitle: 'Legal notice', licTitle: 'Copyright & licences',
+    footAuthor: `Idea, concept, design and development: ${SITE.author}. All rights reserved.`,    privTitle: 'Privacy policy', legalTitle: 'Legal notice', licTitle: 'Copyright & licences',
     themeLbl: 'Page theme', themeLight: 'Light', themeDark: 'Dark',
     art: { title: 'DISTANCE FROM PLOT BOUNDARY', boundary: 'plot boundary', win: 'window or door', wall: 'blank wall' },
     navLbl: 'Sections', railLbl: 'At a glance', railCal: 'Upcoming dates', railHot: 'Hot topics', railLatest: 'Latest news', railEvents: 'Upcoming events',
