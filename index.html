@@ -1490,6 +1490,7 @@ const DOCS = {
   <li>wybrany język (PL/EN), motyw (jasny lub ciemny) i okres wyświetlanych zmian,</li>
   <li>data poprzedniej wizyty i lista już widzianych pozycji, żeby oznaczyć to, co jest „NOWE”,</li>
   <li>odpowiedzi w „Pytaniu dnia”, seria i wynik,</li>
+  <li>kopia danych pobranych z API Sejmu, żeby nie pobierać ich przy każdej wizycie (odświeżana co 6 godzin),</li>
   <li>Twój wybór w sprawie statystyk odwiedzin, żeby nie pytać przy każdej wizycie.</li>
 </ul>
 <p>Te dane są potrzebne wyłącznie do działania funkcji, z których korzystasz, dlatego strona nie prosi o zgodę na ich zapis. Możesz je w każdej chwili usunąć tutaj albo w ustawieniach przeglądarki. Przycisk poniżej usuwa też Twój wybór w sprawie statystyk i cookies Google Analytics.</p>
@@ -1497,9 +1498,9 @@ const DOCS = {
 <h3>4. Hosting – GitHub Pages</h3>
 <p>Strona działa pod adresem prawoplanu.pl w serwisie GitHub Pages, który prowadzi GitHub, Inc. (USA, spółka grupy Microsoft). Domena jest zarejestrowana w OVH, a jej serwery DNS tylko wskazują przeglądarce serwery GitHuba. Jak każdy serwer WWW, GitHub przy wyświetlaniu strony przetwarza adres IP odwiedzającego i podstawowe dane techniczne (np. typ przeglądarki). Według GitHuba adresy IP odwiedzających strony Pages są zapisywane w celach bezpieczeństwa. Robi to GitHub na własnych zasadach, a autor strony nie ma do tych danych dostępu. Szczegóły: ${xa('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub General Privacy Statement')}.</p>
 <h3>5. Połączenia z innymi serwerami</h3>
-<p>Akty z Dziennika Ustaw i projekty ustaw pobiera z otwartego API Sejmu RP automat strony (GitHub Actions) co kilka godzin, a Twoja przeglądarka wczytuje gotowy plik z tej samej strony. Bezpośrednio łączy się z poniższymi serwisami. Każdy z nich, jak każdy serwer w internecie, otrzymuje Twój adres IP i dane techniczne przeglądarki:</p>
+<p>Żeby pokazać aktualne dane, Twoja przeglądarka łączy się bezpośrednio z poniższymi serwisami. Każdy z nich, jak każdy serwer w internecie, otrzymuje Twój adres IP i dane techniczne przeglądarki:</p>
 <ul>
-  <li><b>api.sejm.gov.pl</b> – otwarte API Sejmu RP (Kancelaria Sejmu), tylko wtedy, gdy plik z danymi jest chwilowo niedostępny,</li>
+  <li><b>api.sejm.gov.pl</b> – otwarte API Sejmu RP (Kancelaria Sejmu): akty z Dziennika Ustaw i projekty ustaw. Najwyżej raz na 6 godzin, bo pobrane dane zostają w pamięci przeglądarki. Gdy automat strony (GitHub Actions) przygotuje gotowy plik z danymi, przeglądarka wczytuje go z tej samej strony i nie łączy się z API,</li>
   <li><b>thumb.wikimedia.org</b> – zdjęcia z Wikimedia Commons (Wikimedia Foundation), ${xa('https://foundation.wikimedia.org/wiki/Policy:Privacy_policy', 'polityka prywatności Wikimedia')},</li>
   <li><b>www.googletagmanager.com i serwery Google Analytics</b> – tylko po kliknięciu „Akceptuj” (pkt 2), ${xa('https://policies.google.com/privacy', 'polityka prywatności Google')} i ${xa('https://policies.google.com/technologies/partner-sites', 'jak Google wykorzystuje dane z witryn')}.</li>
 </ul>
@@ -1567,6 +1568,7 @@ const DOCS = {
   <li>your language (PL/EN), theme (light or dark) and the time window for changes,</li>
   <li>the date of your previous visit and the items you have already seen, used to mark what is “NEW”,</li>
   <li>your “Question of the day” answers, streak and score,</li>
+  <li>a copy of the data downloaded from the Sejm API, so it is not downloaded on every visit (refreshed every 6 hours),</li>
   <li>your choice about visitor statistics, so you are not asked on every visit.</li>
 </ul>
 <p>This data is needed only for the features you use, so the site does not ask for consent to store it. You can delete it at any time here or in your browser settings. The button below also deletes your statistics choice and the Google Analytics cookies.</p>
@@ -1574,9 +1576,9 @@ const DOCS = {
 <h3>4. Hosting – GitHub Pages</h3>
 <p>The site is served at prawoplanu.pl from GitHub Pages, run by GitHub, Inc. (USA, part of Microsoft). The domain is registered with OVH, whose DNS servers only point browsers to GitHub’s servers. Like any web server, GitHub processes visitors’ IP addresses and basic technical data (such as browser type) when serving the page. According to GitHub, IP addresses of visitors to Pages sites are logged for security purposes. GitHub does this under its own terms, and the author has no access to this data. Details: ${xa('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub General Privacy Statement')}.</p>
 <h3>5. Connections to other servers</h3>
-<p>Acts from the Journal of Laws and bills are fetched from the open API of the Polish Sejm by the site’s automation (GitHub Actions) every few hours, and your browser loads a ready-made file from this site. Your browser connects directly to the services below. Like any server on the internet, each of them receives your IP address and browser details:</p>
+<p>To show up-to-date data, your browser connects directly to the services below. Like any server on the internet, each of them receives your IP address and browser details:</p>
 <ul>
-  <li><b>api.sejm.gov.pl</b> – the open API of the Polish Sejm (Chancellery of the Sejm), only when the data file is temporarily unavailable,</li>
+  <li><b>api.sejm.gov.pl</b> – the open API of the Polish Sejm (Chancellery of the Sejm): acts from the Journal of Laws and bills. At most once every 6 hours, because downloaded data stays in your browser’s storage. When the site’s automation (GitHub Actions) prepares a ready-made data file, your browser loads it from this site and does not connect to the API,</li>
   <li><b>thumb.wikimedia.org</b> – photos from Wikimedia Commons (Wikimedia Foundation), ${xa('https://foundation.wikimedia.org/wiki/Policy:Privacy_policy', 'Wikimedia privacy policy')},</li>
   <li><b>www.googletagmanager.com and Google Analytics servers</b> – only after you click “Accept” (section 2), ${xa('https://policies.google.com/privacy', 'Google privacy policy')} and ${xa('https://policies.google.com/technologies/partner-sites', 'how Google uses data from sites')}.</li>
 </ul>
@@ -1687,7 +1689,10 @@ const I18N = {
     tagline: 'Zmiany w prawie budowlanym i planistycznym, pobierane na żywo z Dziennika Ustaw i Sejmu.',
     asof: 'Stan na', source: 'Źródło', lastVisit: 'Poprzednia wizyta', firstVisit: 'pierwsza', refresh: 'Odśwież',
     loading: 'Wczytuję dane z Sejmu…', loadingShort: 'Ładowanie…', updated: 'Zaktualizowano', requests: 'zapytań',
-    snapNote: 'dane z API Sejmu pobiera automat co ok. 6 godzin',
+    srcNote: { server: 'dane z API Sejmu pobiera automat co ok. 6 godzin', cache: 'kopia zapisana w tej przeglądarce, odświeżana co 6 godzin',
+               live: 'kolejne pobranie najwcześniej za 6 godzin', old: 'API Sejmu chwilowo nie odpowiada, pokazuję wcześniej pobrane dane',
+               fail: 'API Sejmu chwilowo nie odpowiada, spróbuj ponownie później' },
+    apiStop: 'przerwano – API Sejmu nie odpowiada', noData: 'brak danych',
     firstNote: 'pierwsza wizyta: od następnej strona pokaże, co się zmieniło', problems: 'problemy',
     failed: 'Nie udało się pobrać danych', failedHint: 'Sprawdź połączenie i kliknij „Odśwież”.',
     cats: { budowlane: 'Prawo budowlane i WT', planowanie: 'Planowanie przestrzenne', zabytki: 'Zabytki', ppoz: 'Ochrona przeciwpożarowa',
@@ -1771,7 +1776,7 @@ const I18N = {
     filter: 'Filtruj, np. warunki techniczne, zabytki, ppoż.', showLow: 'pokaż poboczne',
     duNone: 'Brak aktów pasujących do filtra.', duEmpty: 'Brak aktów.',
     linksTitle: 'Źródła do ręcznego przeglądu', linksSub: 'Te serwisy nie udostępniają danych automatom. Warto zajrzeć raz w tygodniu.',
-    footer1: 'Dane z otwartego API Sejmu RP (ELI, procesy legislacyjne) pobiera automat strony co ok. 6 godzin. „Nowe od poprzedniej wizyty” zapamiętuje tylko ta przeglądarka.',
+    footer1: 'Dane z otwartego API Sejmu RP (ELI, procesy legislacyjne), odświeżane najwyżej co 6 godzin. „Nowe od poprzedniej wizyty” zapamiętuje tylko ta przeglądarka.',
     footer2: 'Strona ma charakter informacyjny i nie jest poradą prawną. Przed zastosowaniem przepisu sprawdź tekst aktu w ISAP.',
     footAuthor: `Pomysł, koncepcja, projekt i wykonanie: ${SITE.author}. Wszelkie prawa zastrzeżone.`,    privTitle: 'Polityka prywatności', legalTitle: 'Nota prawna', licTitle: 'Prawa autorskie i licencje',
     themeLbl: 'Motyw strony', themeLight: 'Jasny', themeDark: 'Ciemny',
@@ -1800,7 +1805,10 @@ const I18N = {
     tagline: 'Changes in Polish building and planning law, fetched live from the Journal of Laws and the Sejm.',
     asof: 'Updated', source: 'Source', lastVisit: 'Previous visit', firstVisit: 'first', refresh: 'Refresh',
     loading: 'Loading Sejm data…', loadingShort: 'Loading…', updated: 'Updated', requests: 'requests',
-    snapNote: 'Sejm API data is fetched automatically about every 6 hours',
+    srcNote: { server: 'Sejm API data is fetched automatically about every 6 hours', cache: 'copy saved in this browser, refreshed every 6 hours',
+               live: 'next download in 6 hours at the earliest', old: 'the Sejm API is not responding, showing previously downloaded data',
+               fail: 'the Sejm API is not responding, please try again later' },
+    apiStop: 'stopped – the Sejm API is not responding', noData: 'no data',
     firstNote: 'first visit: from your next visit the page will show what changed', problems: 'problems',
     failed: 'Could not fetch the data', failedHint: 'Check your connection and click “Refresh”.',
     cats: { budowlane: 'Building law & WT', planowanie: 'Spatial planning', zabytki: 'Monuments & heritage', ppoz: 'Fire safety',
@@ -1884,7 +1892,7 @@ const I18N = {
     filter: 'Filter, e.g. warunki techniczne, zabytki, ppoż.', showLow: 'show minor',
     duNone: 'No acts match the filter.', duEmpty: 'No acts.',
     linksTitle: 'Sources to check by hand', linksSub: 'These services do not offer data to automated tools. Worth a look once a week.',
-    footer1: 'Data from the open API of the Polish Sejm (ELI, legislative processes) is fetched by the site’s automation about every 6 hours. “New since your previous visit” is remembered by this browser only. Legal act titles are in Polish.',
+    footer1: 'Data from the open API of the Polish Sejm (ELI, legislative processes), refreshed at most every 6 hours. “New since your previous visit” is remembered by this browser only. Legal act titles are in Polish.',
     footer2: 'For information only, not legal advice. Check the act’s text in ISAP before relying on it.',
     footAuthor: `Idea, concept, design and development: ${SITE.author}. All rights reserved.`,    privTitle: 'Privacy policy', legalTitle: 'Legal notice', licTitle: 'Copyright & licences',
     themeLbl: 'Page theme', themeLight: 'Light', themeDark: 'Dark',
@@ -2073,11 +2081,18 @@ function setLang(l) {
 }
 
 /* ============ POBIERANIE ============ */
-let reqDone = 0, reqTotal = 0, loadingNow = false;
-const queue = []; let active = 0; const LIMIT = 6;
+// Skąd strona bierze dane z API Sejmu (od najtańszego dla API):
+//  1. sejm.json z automatu GitHub Actions (scripts/sejm.ps1), jeśli jest i ma mniej niż 36 h,
+//  2. kopia zapisana w tej przeglądarce, jeśli ma mniej niż 6 h (po błędach: 30 min),
+//  3. dopiero wtedy zapytania do API, spokojnie (3 naraz) i z przerwaniem, gdy API odrzuca połączenia.
+// „Odśwież” pyta API ponownie najwcześniej po 10 minutach od poprzedniego pobrania.
+const LS_DATA = 'prawo-planu:dane-sejmu';
+const SNAP_MAX_AGE = 36 * 3600e3, DATA_TTL = 6 * 3600e3, DATA_TTL_ERR = 30 * 60e3, REFRESH_MIN = 10 * 60e3, TITLE_DAYS = 120;
+let reqDone = 0, reqTotal = 0, loadingNow = false, failRow = 0, apiStop = false;
+const queue = []; let active = 0; const LIMIT = 3;
 function progress() {
   $('#bar').style.width = (reqTotal ? Math.round(100 * reqDone / reqTotal) : 0) + '%';
-  $('#status-text').textContent = `${T.loading} ${reqDone}/${reqTotal}`;
+  $('#status-text').textContent = reqTotal ? `${T.loading} ${reqDone}/${reqTotal}` : T.loading;
 }
 function limited(fn) { return new Promise((res, rej) => { queue.push({ fn, res, rej }); pump(); }); }
 function pump() {
@@ -2092,22 +2107,23 @@ async function getJson(path) {
   try {
     return await limited(async () => {
       for (let i = 0; ; i++) {
+        if (apiStop) throw new Error(T.apiStop);
         try {
           const r = await fetch(API + path);
           if (!r.ok) throw new Error('HTTP ' + r.status);
-          return await r.json();
+          const j = await r.json();
+          failRow = 0;
+          return j;
         } catch (e) {
-          if (i >= 2) throw e;
-          await new Promise(ok => setTimeout(ok, 700 * (i + 1)));
+          if (i >= 1) { if (++failRow >= 4) apiStop = true; throw e; }   // 2 próby; 4 nieudane zapytania z rzędu = koniec
+          await new Promise(ok => setTimeout(ok, 1200));
         }
       }
     });
   } finally { reqDone++; progress(); }
 }
 
-// sejm.json przygotowuje automat GitHub Actions (scripts/sejm.ps1) kilka razy dziennie, więc przeglądarka
-// odwiedzającego nie wysyła zapytań do API Sejmu. Tylko gdy pliku nie ma, strona pyta API sama (stary tryb).
-async function loadSnap() {
+async function loadServerSnap() {
   try {
     const r = await fetch('sejm.json?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) return null;
@@ -2115,13 +2131,109 @@ async function loadSnap() {
     return j && j.v === 1 && Array.isArray(j.acts) && j.watched && typeof j.watched === 'object' ? j : null;
   } catch (e) { return null; }
 }
+function cacheGet() {
+  try { const c = JSON.parse(localStorage.getItem(LS_DATA)); return c && c.v === 1 && Array.isArray(c.acts) && c.watched ? c : null; }
+  catch (e) { return null; }
+}
+function cacheSet(s) {
+  try { localStorage.setItem(LS_DATA, JSON.stringify(s)); }
+  catch (e) { try { localStorage.removeItem(LS_DATA); } catch (e2) { /* brak miejsca */ } }
+}
+const ageOf = s => Date.now() - (Date.parse(s && s.generated) || 0);
 
-async function fetchActs(errors, snap) {
+// Pobranie z API w tym samym formacie co sejm.json z automatu (pola okrojone do potrzebnych)
+async function fetchLiveSnap(st) {
+  failRow = 0; apiStop = false;
+  const errs = [];
   const dateFrom = addDays(-CONFIG.lookbackDays);
   const acts = new Map();
-  if (snap) snap.acts.forEach(it => { if (it && it.ELI) acts.set(it.ELI, it); });
-  else await fetchActsLive(errors, acts, dateFrom);
-  return [...acts.values()].map(it => ({
+  const queries = [
+    ...CONFIG.keywords.map(k => 'keyword=' + encodeURIComponent(k)),
+    ...CONFIG.titlePhrases.map(t => 'title=' + encodeURIComponent(t))
+  ];
+  const watched = {};
+  let term = null; const procs = new Map();
+  await Promise.all([
+    ...queries.map(async q => {
+      try {
+        let offset = 0, total = Infinity;
+        while (offset < total && offset < 2000) {
+          const r = await getJson(`/eli/acts/search?publisher=DU&dateFrom=${dateFrom}&limit=500&offset=${offset}&${q}`);
+          const items = (r.items || []).filter(Boolean);
+          for (const it of items) if (it.ELI) acts.set(it.ELI, {
+            ELI: it.ELI, title: it.title, displayAddress: it.displayAddress, address: it.address, type: it.type, status: it.status,
+            promulgation: it.promulgation, entryIntoForce: it.entryIntoForce, keywords: it.keywords || [] });
+          total = r.totalCount != null ? r.totalCount : (r.count != null ? r.count : items.length);
+          if (!items.length) break;
+          offset += items.length;
+        }
+      } catch (e) { errs.push({ k: 'errSearch', d: decodeURIComponent(q.split('=')[1]), m: e.message }); }
+    }),
+    ...CONFIG.watched.map(async w => {
+      try {
+        const a = await getJson('/eli/acts/' + w.eli);
+        const refs = {};
+        for (const [type, list] of Object.entries(a.references || {})) {
+          if (REF_TYPES[type]) refs[type] = (list || []).filter(r => r && r.id).map(r => ({ id: r.id, date: r.date || null }));
+        }
+        watched[w.eli] = { title: a.title || '', status: a.status || '', address: a.address || '', references: refs };
+      } catch (e) { /* brak aktu zgłosi buildWatched */ }
+    }),
+    (async () => {
+      try {
+        const terms = await getJson('/sejm/term');
+        const cur = terms.find(t => t.current) || terms[terms.length - 1];
+        term = cur && cur.num;
+      } catch (e) { errs.push({ k: 'errTerm', d: '', m: e.message }); return; }
+      await Promise.all(CONFIG.sejmPhrases.map(async ph => {
+        try {
+          for (const p of (await getJson(`/sejm/term${term}/processes?title=${encodeURIComponent(ph)}`) || [])) {
+            if (p && p.number && !procs.has(String(p.number))) procs.set(String(p.number), {
+              number: String(p.number), documentType: p.documentType, title: p.title, description: p.description,
+              processStartDate: p.processStartDate, changeDate: p.changeDate, passed: !!p.passed, closureDate: p.closureDate, ELI: p.ELI });
+          }
+        } catch (e) { errs.push({ k: 'errSejm', d: ph, m: e.message }); }
+      }));
+    })()
+  ]);
+  // tytuły aktów zmieniających z ostatnich 120 dni i z kalendarza (te już znane – z pamięci przeglądarki)
+  const titles = {}, known = st.titles || {};
+  const lo = addDays(-TITLE_DAYS), hi = addDays(CONFIG.calendarDays);
+  const ids = new Set();
+  Object.values(watched).forEach(a => Object.values(a.references).forEach(list => list.forEach(r => {
+    const d = short(r.date);
+    if (d && d >= lo && d <= hi) ids.add(r.id);
+  })));
+  await Promise.all([...ids].map(async id => {
+    const act = acts.get(id);
+    if (act) { titles[id] = { t: act.title, d: act.displayAddress, a: act.address }; return; }
+    if (known[id]) { titles[id] = known[id]; return; }
+    try { const a = await getJson('/eli/acts/' + id); titles[id] = { t: a.title || id, d: a.displayAddress || displayAddr(id), a: a.address || '' }; }
+    catch (e) { /* bez tytułu pokażemy sam numer */ }
+  }));
+  const missing = CONFIG.watched.some(w => !watched[w.eli]);
+  return { v: 1, generated: new Date().toISOString(), acts: [...acts.values()], watched, term, procs: [...procs.values()], titles,
+           errors: errs, partial: errs.length > 0 || missing, empty: !acts.size && !Object.keys(watched).length && !procs.size };
+}
+
+async function getSnap(force) {
+  const server = await loadServerSnap();
+  if (server && ageOf(server) < SNAP_MAX_AGE) return Object.assign(server, { src: 'server' });
+  const cached = cacheGet();
+  if (cached && ageOf(cached) < (force ? REFRESH_MIN : (cached.partial ? DATA_TTL_ERR : DATA_TTL))) return Object.assign(cached, { src: 'cache' });
+  // po nieudanej próbie (API odrzuca połączenia) kolejna najwcześniej po 30 minutach
+  if (cached && cached.failedAt && Date.now() - cached.failedAt < DATA_TTL_ERR) return Object.assign(cached, { src: 'old' });
+  const live = await fetchLiveSnap(loadState());
+  if (!live.empty) { cacheSet(live); return Object.assign(live, { src: 'live' }); }
+  if (cached) { cached.failedAt = Date.now(); cacheSet(cached); }
+  // API nic nie dało: lepsze starsze dane niż żadne
+  const old = [cached, server].filter(Boolean).sort((a, b) => ageOf(a) - ageOf(b))[0];
+  if (old) return Object.assign(old, { src: 'old', errors: (old.errors || []).concat(live.errors) });
+  return Object.assign(live, { src: 'fail' });
+}
+
+function buildActs(snap) {
+  return snap.acts.filter(it => it && it.ELI).map(it => ({
     eli: it.ELI,
     title: it.title || it.ELI,
     display: it.displayAddress || displayAddr(it.ELI),
@@ -2134,32 +2246,12 @@ async function fetchActs(errors, snap) {
     cats: categorize(it.title, it.keywords)
   }));
 }
-async function fetchActsLive(errors, acts, dateFrom) {
-  const queries = [
-    ...CONFIG.keywords.map(k => 'keyword=' + encodeURIComponent(k)),
-    ...CONFIG.titlePhrases.map(t => 'title=' + encodeURIComponent(t))
-  ];
-  await Promise.all(queries.map(async q => {
-    try {
-      let offset = 0, total = Infinity;
-      while (offset < total && offset < 2000) {
-        const r = await getJson(`/eli/acts/search?publisher=DU&dateFrom=${dateFrom}&limit=500&offset=${offset}&${q}`);
-        const items = (r.items || []).filter(Boolean);
-        for (const it of items) if (it.ELI) acts.set(it.ELI, it);
-        total = r.totalCount != null ? r.totalCount : (r.count != null ? r.count : items.length);
-        if (!items.length) break;
-        offset += items.length;
-      }
-    } catch (e) { errors.push({ k: 'errSearch', d: decodeURIComponent(q.split('=')[1]), m: e.message }); }
-  }));
-}
 
-async function fetchWatched(errors, snap) {
-  return Promise.all(CONFIG.watched.map(async w => {
+function buildWatched(errors, snap) {
+  return CONFIG.watched.map(w => {
     const out = { ...w, title: '', status: '', refs: [], ok: false };
-    try {
-      const a = snap ? snap.watched[w.eli] : await getJson('/eli/acts/' + w.eli);
-      if (!a) throw new Error('sejm.json: brak aktu ' + w.eli);
+    const a = snap.watched[w.eli];
+    if (a) {
       out.ok = true; out.title = a.title || ''; out.status = a.status || ''; out.address = a.address || '';
       const R = a.references || {};
       for (const [type, kind] of Object.entries(REF_TYPES)) {
@@ -2167,17 +2259,19 @@ async function fetchWatched(errors, snap) {
           if (r && r.id) out.refs.push({ type, kind, id: r.id, date: short(r.date), key: `ref|${w.eli}|${type}|${r.id}` });
         }
       }
-    } catch (e) { errors.push({ k: 'errWatch', d: w.pl, m: e.message }); }
+    } else errors.push({ k: 'errWatch', d: w.pl, m: T.noData });
     const am = out.refs.filter(r => r.kind === 'amend');
     out.amendCount = am.length;
     out.past = am.filter(r => { const d = daysFromToday(r.date); return d != null && d <= 0; }).sort((a, b) => b.date.localeCompare(a.date));
     out.future = am.filter(r => { const d = daysFromToday(r.date); return d != null && d > 0; }).sort((a, b) => a.date.localeCompare(b.date));
     return out;
-  }));
+  });
 }
 
-function addProcs(out, term, list) {
-  for (const p of (list || [])) {
+function buildProcs(snap) {
+  const out = new Map(), term = snap.term;
+  if (!term) return { term: null, list: [] };
+  for (const p of (snap.procs || [])) {
     if (!p || !p.number) continue;
     if (p.documentType && !/projekt ustawy/i.test(p.documentType)) continue;
     const key = `${term}-${p.number}`;
@@ -2190,31 +2284,13 @@ function addProcs(out, term, list) {
       eli: p.ELI || '', url: `https://www.sejm.gov.pl/Sejm${term}.nsf/PrzebiegProc.xsp?nr=${p.number}`
     });
   }
-}
-async function fetchSejm(errors, snap) {
-  const out = new Map();
-  if (snap) {
-    if (!snap.term) return { term: null, list: [] };
-    addProcs(out, snap.term, snap.procs);
-    return { term: snap.term, list: [...out.values()] };
-  }
-  let term = null;
-  try {
-    const terms = await getJson('/sejm/term');
-    const cur = terms.find(t => t.current) || terms[terms.length - 1];
-    term = cur && cur.num;
-  } catch (e) { errors.push({ k: 'errTerm', d: '', m: e.message }); return { term: null, list: [] }; }
-  await Promise.all(CONFIG.sejmPhrases.map(async ph => {
-    try { addProcs(out, term, await getJson(`/sejm/term${term}/processes?title=${encodeURIComponent(ph)}`)); }
-    catch (e) { errors.push({ k: 'errSejm', d: ph, m: e.message }); }
-  }));
   return { term, list: [...out.values()] };
 }
 
 /* ============ GŁÓWNY PRZEBIEG ============ */
 let model = null;
 
-async function run() {
+async function run(force) {
   const btn = $('#refresh');
   btn.disabled = true;
   loadingNow = true;
@@ -2227,10 +2303,12 @@ async function run() {
   const prevVisit = st.lastVisit || null;
 
   const errors = [];
-  const snap = await loadSnap();
-  const [acts, watched, sejm] = await Promise.all([fetchActs(errors, snap), fetchWatched(errors, snap), fetchSejm(errors, snap)]);
-  // błędy automatu, których nie uzupełniły starsze dane (brak obserwowanego aktu zgłasza już fetchWatched)
-  if (snap) (snap.errors || []).forEach(e => { if (e && e.k && e.k !== 'errWatch') errors.push(e); });
+  const snap = await getSnap(force === true);
+  const acts = buildActs(snap);
+  const watched = buildWatched(errors, snap);
+  const sejm = buildProcs(snap);
+  // błędy pobierania, których nie uzupełniły starsze dane (brak obserwowanego aktu zgłasza buildWatched)
+  (snap.errors || []).forEach(e => { if (e && e.k && e.k !== 'errWatch') errors.push(e); });
 
   // „NOWE” – porównanie z tym, co ta przeglądarka widziała wcześniej
   const firstVisit = !st.seen;
@@ -2246,7 +2324,7 @@ async function run() {
   watched.forEach(w => w.refs.forEach(r => { r.isNew = isNew(r.key); }));
   sejm.list.forEach(p => { p.isNew = isNew(`pr|${p.key}|${p.change}`); });
 
-  // tytuły aktów zmieniających (z pamięci podręcznej albo z API)
+  // tytuły aktów zmieniających: z pobranych danych albo z pamięci przeglądarki
   const titles = Object.assign({}, st.titles || {});
   acts.forEach(a => { titles[a.eli] = { t: a.title, d: a.display, a: a.address }; });
   const need = new Set();
@@ -2254,11 +2332,7 @@ async function run() {
     const d = daysFromToday(r.date);
     if (r.isNew || (d != null && d >= -90 && d <= CONFIG.calendarDays)) need.add(r.id);
   }));
-  if (snap) need.forEach(id => { const x = snap.titles && snap.titles[id]; if (x && x.t) titles[id] = { t: x.t, d: x.d || displayAddr(id), a: x.a || '' }; });
-  else await Promise.all([...need].filter(id => !titles[id]).map(async id => {
-    try { const a = await getJson('/eli/acts/' + id); titles[id] = { t: a.title || id, d: a.displayAddress || displayAddr(id), a: a.address || '' }; }
-    catch (e) { /* bez tytułu pokażemy sam numer */ }
-  }));
+  need.forEach(id => { const x = snap.titles && snap.titles[id]; if (x && x.t) titles[id] = { t: x.t, d: x.d || displayAddr(id), a: x.a || '' }; });
 
   // zapis stanu tej przeglądarki
   if (!errors.length) for (const k of Object.keys(seen)) if (!present.has(k)) delete seen[k];
@@ -2266,9 +2340,8 @@ async function run() {
   need.forEach(id => { if (titles[id]) keepTitles[id] = titles[id]; });
   saveState({ seen, titles: keepTitles, lastVisit: now });
 
-  const snapAt = snap && Date.parse(snap.generated);
-  model = { acts, watched, procs: sejm.list, term: sejm.term, titles, errors, at: snapAt || now, prevVisit, firstVisit,
-            snap: !!snapAt, requests: reqTotal, ms: Math.round(performance.now() - t0) };
+  model = { acts, watched, procs: sejm.list, term: sejm.term, titles, errors, at: Date.parse(snap.generated) || now, prevVisit, firstVisit,
+            src: snap.src, requests: reqTotal, ms: Math.round(performance.now() - t0) };
   loadingNow = false;
   applyStatic();
   render();
@@ -2400,8 +2473,9 @@ function render() {
   $('#asof').textContent = fmtDateTime(m.at);
   $('#lastvisit').textContent = m.prevVisit ? fmtDateTime(m.prevVisit) : T.firstVisit;
   $('#barwrap').hidden = true;
-  $('#status-text').textContent = (m.snap ? `${T.updated} ${fmtDateTime(m.at)} · ${T.snapNote}`
-    : `${T.updated} ${fmtDateTime(m.at)} · ${m.requests} ${T.requests} · ${(m.ms / 1000).toFixed(1).replace('.', lang === 'pl' ? ',' : '.')} s`) +
+  $('#status-text').textContent = (m.src === 'fail' ? `${T.failed}: ${T.srcNote.fail}` : `${T.updated} ${fmtDateTime(m.at)} · ` + (m.src === 'live'
+    ? `${m.requests} ${T.requests} · ${(m.ms / 1000).toFixed(1).replace('.', lang === 'pl' ? ',' : '.')} s · ${T.srcNote.live}`
+    : (T.srcNote[m.src] || ''))) +
     (m.firstVisit ? ` · ${T.firstNote}` : '') +
     (m.errors.length ? ` · ${T.problems}: ${m.errors.length}` : '');
   $('#law-asof').textContent = fill(T.law.asof, fmtDateTime(m.at));
@@ -3258,7 +3332,7 @@ $('#s-wydarzenia').addEventListener('click', e => {
 });
 $('#ev-past').addEventListener('change', () => { evState.past = $('#ev-past').checked; renderEvents(); });
 $('#quiz').addEventListener('click', quizClick);
-$('#refresh').addEventListener('click', () => { run().catch(fail); loadNews(); });
+$('#refresh').addEventListener('click', () => { run(true).catch(fail); loadNews(); });
 $('#s-newsy').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
