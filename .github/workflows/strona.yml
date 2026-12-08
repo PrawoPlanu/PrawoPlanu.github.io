@@ -43,5 +43,28 @@ jobs:
         with:
           path: _site
 
+      # GitHub czasem jeszcze „nie widzi” wysłanej paczki („No artifacts named github-pages”),
+      # dlatego publikacja ma dwie dodatkowe próby, po 30 i 90 sekundach.
+      - id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: Odczekaj przed 2. próbą publikacji
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - id: deployment2
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: Odczekaj przed 3. próbą publikacji
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
+        run: sleep 90
+
+      - id: deployment3
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+
       - id: deployment
         uses: actions/deploy-pages@v5
