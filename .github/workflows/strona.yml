@@ -1,4 +1,5 @@
 # Publikuje stronę Prawo planu na GitHub Pages i co 3 godziny odświeża „Szybkie newsy”.
+# Dane z API Sejmu (sejm.json) pobiera scripts/sejm.ps1 najwyżej co ok. 6 godzin, żeby nie obciążać API.
 # Wymaga: Settings → Pages → Source: „GitHub Actions”.
 name: Strona i szybkie newsy
 
@@ -25,20 +26,22 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - name: Przygotuj stronę i pobierz newsy
+      - name: Przygotuj stronę, pobierz newsy i dane z Sejmu
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path _site | Out-Null
           Get-ChildItem -File | Where-Object { $_.Name -notmatch '^(README|LICENSE)' } | Copy-Item -Destination _site
+          if (Test-Path fonts) { Copy-Item fonts _site -Recurse -Force }
           ./scripts/newsy.ps1 -Out _site/news.json
+          ./scripts/sejm.ps1 -Html index.html -Out _site/sejm.json
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
