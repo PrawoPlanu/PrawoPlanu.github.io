@@ -65,6 +65,3 @@ jobs:
       - id: deployment3
         if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
         uses: actions/deploy-pages@v5
-
-      - id: deployment
-        uses: actions/deploy-pages@v5
